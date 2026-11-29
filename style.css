@@ -705,3 +705,5 @@ html[data-lang="zh"] .flavor { font-family: "Noto Serif SC", serif; font-style: 
   .nav.open .nav-links { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 4px; position: absolute; top: 100%; left: 0; right: 0; padding: 14px var(--gutter) 18px; background: #07080c; border-bottom: 1px solid var(--panel-line); margin: 0; list-style: none; box-shadow: 0 20px 40px rgba(0,0,0,.6); }
   .nav.open .nav-links a { display: block; padding: 10px 6px; font-size: 13px; }
 }
+
+.routed .reveal { opacity: 1; transform: none; transition: none; }
