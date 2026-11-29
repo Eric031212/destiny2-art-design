@@ -712,8 +712,8 @@
       tabs.innerHTML = SIDES.map(function (s) { return '<button type="button" role="tab" data-side="' + s[0] + '" aria-selected="' + (s[0] === side) + '" style="--c:' + s[3] + '">' + (lang === "zh" ? s[2] : s[1]) + "</button>"; }).join("");
       var cs = CAST.filter(function (c) { return side === "all" || c.side === side; });
       grid.innerHTML = cs.map(function (c) {
-        var a = ART_INDEX[c.img]; var col = SIDES.filter(function (s) { return s[0] === c.side; })[0][3];
-        return '<div class="cast-card" style="--c:' + col + '"><button type="button" class="cast-inner" aria-label="' + esc(c.n.en) + '"><span class="cast-front"><img loading="lazy" draggable="false" src="' + (a ? a.img : "") + '" alt=""><span class="cast-name"><b>' + esc(c.n[lang]) + "</b>" + esc(c.role[lang]) + '</span><span class="cast-hint">' + L("Flip ↻", "翻转 ↻") + '</span></span><span class="cast-back"><b>' + esc(c.n[lang]) + "</b><span>" + esc(c.read[lang]) + '</span><span class="cast-src">' + (a ? L("Art: ", "图：") + esc(a.title[lang]) + " · " + esc(a.artist) : "") + '</span><span class="cast-open" data-art="' + c.img + '">' + L("View the art →", "查看原画 →") + "</span></span></button></div>";
+        var a = c.img && ART_INDEX[c.img]; var col = SIDES.filter(function (s) { return s[0] === c.side; })[0][3];
+        return '<div class="cast-card" style="--c:' + col + '"><button type="button" class="cast-inner" aria-label="' + esc(c.n.en) + '"><span class="cast-front"><img loading="lazy" draggable="false" src="' + (c.src || (a ? a.img : "")) + '" alt=""><span class="cast-name"><b>' + esc(c.n[lang]) + "</b>" + esc(c.role[lang]) + '</span><span class="cast-hint">' + L("Flip ↻", "翻转 ↻") + '</span></span><span class="cast-back"><b>' + esc(c.n[lang]) + "</b><span>" + esc(c.read[lang]) + '</span><span class="cast-src">' + (c.src ? L("Official image · Bungie", "官方图片 · Bungie") : a ? L("Art: ", "图：") + esc(a.title[lang]) + " · " + esc(a.artist) : "") + "</span>" + (a ? '<span class="cast-open" data-art="' + c.img + '">' + L("View the art →", "查看原画 →") + "</span>" : "") + "</span></button></div>";
       }).join("");
       grid.scrollLeft = 0; upd();
     }
