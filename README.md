@@ -20,3 +20,7 @@ Destiny and Destiny 2 are trademarks of Bungie, Inc. Artwork © Bungie, Inc. and
 - **Universe map** (`cosmos.js`): an interactive solar-system map of every destination plus the realms outside space (Pale Heart, Black Garden, Throne World, Eternity), each with story, a "how to look" note and art.
 - **Design intuition toolbox**: a seeing lab (squint, values, black & white, colour masses, mirror, thirds), a before/after compare slider, ten years of colour, and the shape sandbox.
 - **Cast**: flip cards for characters of the Light, the Darkness and those in between.
+
+## v6
+- The site is menu-driven: the home page is a contents menu, each part opens as its own page (hash routes like `#cosmos`), and every page ends with previous / contents / next links. On narrow screens the nav becomes a ☰ menu.
+- The universe map works like the in-game Director: each destination is a tile with an official in-game image from bungie.net, and each has its official soundtrack (Bungie's YouTube uploads).

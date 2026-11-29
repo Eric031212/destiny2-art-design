@@ -51,6 +51,7 @@
   window.addEventListener("scroll", function () {
     var m = document.body.scrollHeight - innerHeight; bar.style.width = (m > 0 ? scrollY / m * 100 : 0) + "%";
     var cur = null;
+    if (root.classList.contains("routed")) return;
     $$("section[id]").forEach(function (s) { if (s.getBoundingClientRect().top < innerHeight * .35) cur = s.id; });
     $$(".nav-links a").forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + cur); });
   }, { passive: true });
@@ -457,8 +458,8 @@
       }
       var inXp = e.target.closest && e.target.closest("#gallery");
       if (inXp && (e.key === "ArrowRight" || e.key === "ArrowLeft")) { e.preventDefault(); window.__xpStep(e.key === "ArrowRight" ? 1 : -1); return; }
-      if (e.key === "PageDown" || (e.key === "ArrowRight" && !e.altKey)) { e.preventDefault(); go(idx() + 1); }
-      else if (e.key === "PageUp" || (e.key === "ArrowLeft" && !e.altKey)) { e.preventDefault(); go(idx() - 1); }
+      if (e.key === "PageDown" || (e.key === "ArrowRight" && !e.altKey)) { e.preventDefault(); if (window.__viewStep) window.__viewStep(1); else go(idx() + 1); }
+      else if (e.key === "PageUp" || (e.key === "ArrowLeft" && !e.altKey)) { e.preventDefault(); if (window.__viewStep) window.__viewStep(-1); else go(idx() - 1); }
       else if (e.key === "l" || e.key === "L") { setLang(lang === "en" ? "zh" : "en"); }
     });
     btn.addEventListener("click", function () {
@@ -570,48 +571,47 @@
     renderers.push(draw);
   })();
 
-  /* ================= cosmos: the solar-system map ================= */
+  /* ================= cosmos: a Director-style destination map ================= */
   (function cosmos() {
-    var svg = $("#cosmosSvg"), panel = $("#cosmosPanel"), list = $("#cosmosList"); if (!svg || !window.COSMOS) return;
-    var CX = -240, CY = 300, K = 1.1, cur = "earth";
-    var RP = { paleheart: [330, 58], blackgarden: [432, 300], throneworld: [492, 572], eternity: [1012, 530] };
+    var svg = $("#cosmosSvg"), tiles = $("#cosmosTiles"), panel = $("#cosmosPanel"), list = $("#cosmosList"); if (!svg || !window.COSMOS) return;
+    var W = 1100, H = 600, CX = -240, CY = 300, K = 1.1, cur = "earth";
+    var RP = { paleheart: [300, 62], blackgarden: [432, 318], throneworld: [470, 548], eternity: [1020, 520] };
     var pos = {};
-    COSMOS.forEach(function (d) {
-      var t = d.a * Math.PI / 180; pos[d.id] = [CX + d.r * Math.cos(t), CY + d.r * K * Math.sin(t)];
-    });
-    pos.moon = [pos.earth[0] + 20, pos.earth[1] - 30];
+    COSMOS.forEach(function (d) { var t = d.a * Math.PI / 180; pos[d.id] = [CX + d.r * Math.cos(t), CY + d.r * K * Math.sin(t)]; });
+    pos.moon = [pos.earth[0] + 66, pos.earth[1] - 58];
     REALMS.forEach(function (d) { pos[d.id] = RP[d.id]; });
     var all = COSMOS.concat(REALMS);
     function byId(id) { return all.filter(function (d) { return d.id === id; })[0]; }
-    function draw() {
+    function size(d) { return d.id === "earth" ? 86 : d.id === "neptune" ? 80 : d.id === "moon" ? 46 : !d.r ? 62 : 66; }
+    function bg() {
       var h = '<defs><radialGradient id="sunG"><stop offset="0" stop-color="#fff6d8"/><stop offset=".35" stop-color="#f3c96a" stop-opacity=".9"/><stop offset="1" stop-color="#f3c96a" stop-opacity="0"/></radialGradient></defs>';
       h += '<circle cx="' + CX + '" cy="' + CY + '" r="420" fill="url(#sunG)" opacity=".55"/>';
       h += '<text class="cz-sun" x="16" y="' + (CY + 4) + '">' + L("SUN", "太阳") + "</text>";
-      var orbits = {}; COSMOS.forEach(function (d) { if (!d.moon) orbits[Math.round(d.r / 10) * 10] = 1; });
+      var orbits = {}; COSMOS.forEach(function (d) { if (d.id !== "moon") orbits[Math.round(d.r / 10) * 10] = 1; });
       [805, 895].forEach(function (r) { orbits[r] = 1; });
       Object.keys(orbits).forEach(function (r) { h += '<ellipse class="cz-orbit" cx="' + CX + '" cy="' + CY + '" rx="' + r + '" ry="' + (r * K) + '"/>'; });
       h += '<ellipse class="cz-belt" cx="' + CX + '" cy="' + CY + '" rx="705" ry="' + (705 * K) + '"/>';
-      /* Jupiter and Saturn as context, not destinations */
-      h += '<circle class="cz-giant" cx="' + (CX + 805) + '" cy="' + CY + '" r="24"/><text class="cz-ctx" x="' + (CX + 805) + '" y="' + (CY + 44) + '">' + L("Jupiter", "木星") + "</text>";
-      h += '<ellipse class="cz-ring" cx="' + (CX + 895) + '" cy="' + CY + '" rx="34" ry="8"/><circle class="cz-giant" cx="' + (CX + 895) + '" cy="' + CY + '" r="18"/><text class="cz-ctx" x="' + (CX + 895) + '" y="' + (CY + 40) + '">' + L("Saturn", "土星") + "</text>";
+      h += '<text class="cz-ctx" x="' + (CX + 805) + '" y="' + (CY + 6) + '">' + L("Jupiter", "木星") + "</text>";
+      h += '<text class="cz-ctx" x="' + (CX + 895) + '" y="' + (CY + 6) + '">' + L("Saturn", "土星") + "</text>";
       REALMS.forEach(function (d) { if (d.via) { var a = pos[d.via], b = pos[d.id]; h += '<line class="cz-via" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" style="--c:' + d.c + '"/>'; } });
-      all.forEach(function (d) {
-        var p = pos[d.id], realm = !d.r, s = realm ? 11 : d.s, sel = d.id === cur;
-        var shape = realm ? '<rect x="' + (-s) + '" y="' + (-s) + '" width="' + (2 * s) + '" height="' + (2 * s) + '" transform="rotate(45)" class="cz-body"/>' : '<circle r="' + s + '" class="cz-body"/>';
-        var ly = (d.id === "moon" || d.id === "paleheart" || p[1] > 520) ? -(s + 10) : s + 20;
-        h += '<g class="cz-node' + (realm ? " realm" : "") + (sel ? " sel" : "") + '" data-id="' + d.id + '" transform="translate(' + p[0].toFixed(1) + " " + p[1].toFixed(1) + ')" style="--c:' + d.c + '" tabindex="0" role="button" aria-label="' + esc(d.name.en) + '">' +
-          '<circle r="' + (s + 12) + '" class="cz-halo"/>' + shape + '<text y="' + ly + '">' + esc(d.name[lang]) + "</text></g>";
-      });
       svg.innerHTML = h;
-      list.innerHTML = all.map(function (d) { return '<button type="button" role="tab" data-id="' + d.id + '" aria-selected="' + (d.id === cur) + '" style="--c:' + d.c + '">' + esc(d.name[lang]) + "</button>"; }).join("");
+    }
+    function draw() {
+      bg();
+      tiles.innerHTML = all.map(function (d) {
+        var p = pos[d.id], s = size(d);
+        return '<button type="button" class="cz-tile' + (d.r ? "" : " realm") + (d.id === cur ? " sel" : "") + '" data-id="' + d.id + '" style="--c:' + d.c + ";--s:" + s + "px;left:" + (p[0] / W * 100).toFixed(2) + "%;top:" + (p[1] / H * 100).toFixed(2) + '%" aria-pressed="' + (d.id === cur) + '"><span class="cz-orb"><img loading="lazy" draggable="false" src="' + PGCR + d.img + '.jpg" alt=""></span><span class="cz-name">' + esc(d.name[lang]) + "</span></button>";
+      }).join("");
+      list.innerHTML = all.map(function (d) { return '<button type="button" data-id="' + d.id + '" aria-pressed="' + (d.id === cur) + '" style="--c:' + d.c + '"><img loading="lazy" src="' + PGCR + d.img + '.jpg" alt=""><span>' + esc(d.name[lang]) + "</span></button>"; }).join("");
       var d = byId(cur);
       panel.style.setProperty("--c", d.c);
-      panel.innerHTML = '<div class="cz-text"><p class="cz-kind">' + esc(d.kind[lang]) + "</p><h3>" + esc(d.name[lang]) + '</h3><dl><dt>' + L("Who", "谁在这里") + "</dt><dd>" + esc(d.who[lang]) + "</dd><dt>" + L("When", "何时") + "</dt><dd>" + esc(d.when[lang]) + "</dd></dl><p>" + esc(d.story[lang]) + '</p><p class="cz-see"><b>' + L("How to look", "怎么看") + "</b>" + esc(d.see[lang]) + "</p></div>" + thumbs(d.art, "thumbs cz-thumbs");
+      var ost = (d.ost || []).length ? '<div class="cz-ost"><span class="lbl">' + L("Soundtrack", "原声") + "</span>" + d.ost.map(function (t) { return '<button type="button" class="trk" data-v="' + t.v + '" data-t="' + esc(d.name.en + " · " + t.t) + '"><span>▶</span>' + esc(t.t) + "</button>"; }).join("") + "</div>" : "";
+      panel.innerHTML = '<figure class="cz-hero"><img src="' + PGCR + d.img + '.jpg" alt="' + esc(d.name.en) + '"><figcaption>' + L("In-game image · Bungie", "游戏内画面 · Bungie") + '</figcaption><div class="cz-hero-t"><p class="cz-kind">' + esc(d.kind[lang]) + "</p><h3>" + esc(d.name[lang]) + "</h3></div></figure>" +
+        '<div class="cz-body"><div class="cz-text"><dl><dt>' + L("Who", "谁在这里") + "</dt><dd>" + esc(d.who[lang]) + "</dd><dt>" + L("When", "何时") + "</dt><dd>" + esc(d.when[lang]) + "</dd></dl>" + ost + "<p>" + esc(d.story[lang]) + '</p><p class="cz-see"><b>' + L("How to look", "怎么看") + "</b>" + esc(d.see[lang]) + '</p></div><div><p class="cz-art-lbl">' + L("Concept art of this place", "这里的概念原画") + "</p>" + thumbs(d.art, "thumbs cz-thumbs") + "</div></div>";
     }
     function go(id) { if (!byId(id)) return; cur = id; draw(); }
-    svg.addEventListener("click", function (e) { var g = e.target.closest(".cz-node"); if (g) go(g.dataset.id); });
-    svg.addEventListener("keydown", function (e) { var g = e.target.closest(".cz-node"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); go(g.dataset.id); var n = svg.querySelector('[data-id="' + g.dataset.id + '"]'); if (n) n.focus(); } });
-    list.addEventListener("click", function (e) { var b = e.target.closest("[data-id]"); if (b) go(b.dataset.id); });
+    tiles.addEventListener("click", function (e) { var b = e.target.closest("[data-id]"); if (b) go(b.dataset.id); });
+    list.addEventListener("click", function (e) { var b = e.target.closest("[data-id]"); if (b) { go(b.dataset.id); panel.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); } });
     wireThumbs(panel);
     renderers.push(draw);
   })();
@@ -723,6 +723,70 @@
       var c = e.target.closest(".cast-card"); if (c) c.classList.toggle("flipped");
     });
     renderers.push(draw);
+  })();
+
+  /* ================= menu-driven views ================= */
+  (function router() {
+    var menu = $("#menu"), groupsEl = $("#menuGroups"), hero = $("#top"); if (!menu || !groupsEl) return;
+    var GROUPS = [
+      { t: { en: "Start here", zh: "从这里开始" }, d: { en: "The question, the universe, and the tools for looking.", zh: "问题、宇宙，以及看画的工具。" }, ids: ["question", "cosmos", "lens"] },
+      { t: { en: "The world", zh: "世界" }, d: { en: "Civilisations, characters and the story, told through the art.", zh: "文明、人物与故事，用美术来讲。" }, ids: ["atlas", "factions", "guardians", "cast", "lore"] },
+      { t: { en: "The art", zh: "美术" }, d: { en: "The concept art itself, and the ideas that run through it.", zh: "概念美术本身，以及贯穿其中的想法。" }, ids: ["gallery", "shape", "context", "labs", "pillars", "elements", "ost"] },
+      { t: { en: "Weapons & more", zh: "武器与更多" }, d: { en: "Weapon design, open questions and references.", zh: "武器设计、开放问题与参考资料。" }, ids: ["arsenal", "talk", "glossary", "sources"] }
+    ];
+    var IMG = { question: "TF5", cosmos: "UV8", lens: "TF8", atlas: "UV22", factions: "UV18", guardians: "UV11", cast: "UV26", lore: "TF7", gallery: "TF1", shape: "TF15", context: "BL6", labs: "BL8", pillars: "RW3", elements: "UV15", ost: "LF11", arsenal: "UV29", talk: "TF9", glossary: "UV6", sources: "UV3" };
+    var order = []; GROUPS.forEach(function (g) { order = order.concat(g.ids); });
+    var views = order.map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    function title(v) { var h = $("h2", v); return h ? h.innerHTML : esc(v.id); }
+    function num(v) { var e = $(".eyebrow", v); var m = e && e.textContent.match(/^\s*(\d\d)/); return m ? m[1] + " · " : ""; }
+    function label(v) { var e = $(".eyebrow", v); if (!e) return ""; var c = e.cloneNode(true); if (c.firstChild && c.firstChild.nodeType === 3) c.firstChild.textContent = ""; return c.innerHTML; }
+    function drawMenu() {
+      groupsEl.innerHTML = GROUPS.map(function (g) {
+        return '<div class="m-group"><div class="m-head"><h3>' + esc(g.t[lang]) + "</h3><p>" + esc(g.d[lang]) + '</p></div><div class="m-cards">' + g.ids.map(function (id) {
+          var v = document.getElementById(id); if (!v) return ""; var a = ART_INDEX[IMG[id]];
+          return '<a class="m-card" href="#' + id + '"><span class="m-img">' + (a ? '<img loading="lazy" src="' + a.img + '" alt="">' : "") + '</span><span class="m-txt"><span class="m-num">' + num(v) + label(v) + "</span><b>" + title(v) + "</b></span></a>";
+        }).join("") + "</div></div>";
+      }).join("");
+    }
+    views.forEach(function (v) {
+      var p = document.createElement("nav"); p.className = "pager"; p.setAttribute("aria-label", "Pages");
+      (v.querySelector(".wrap") || v).appendChild(p);
+    });
+    function drawPagers() {
+      views.forEach(function (v, i) {
+        var prev = views[i - 1], next = views[i + 1];
+        v.querySelector(".pager").innerHTML = (prev ? '<a class="pg-prev" href="#' + prev.id + '"><small>← ' + L("Previous", "上一节") + "</small>" + title(prev) + "</a>" : "<span></span>") +
+          '<a class="pg-menu" href="#menu">☰ ' + L("Contents", "目录") + "</a>" +
+          (next ? '<a class="pg-next" href="#' + next.id + '"><small>' + L("Next", "下一节") + " →</small>" + title(next) + "</a>" : "<span></span>");
+      });
+    }
+    var curView = null;
+    function show() {
+      var h = decodeURIComponent(location.hash.slice(1)), t = h && document.getElementById(h);
+      var view = t ? (views.indexOf(t) >= 0 ? t : (t.closest && t.closest("section[id]"))) : null;
+      if (view && views.indexOf(view) < 0) view = null;
+      root.classList.add("routed");
+      hero.hidden = !!view; menu.hidden = !!view;
+      views.forEach(function (v) { v.hidden = v !== view; });
+      curView = view;
+      if (view) {
+        view.querySelectorAll(".reveal").forEach(function (e) { e.classList.add("in"); });
+        if (t && t !== view) setTimeout(function () { t.scrollIntoView(); }, 30); else window.scrollTo(0, 0);
+      } else if (h === "menu") { setTimeout(function () { menu.scrollIntoView(); }, 30); }
+      else window.scrollTo(0, 0);
+      document.querySelectorAll(".nav-links a").forEach(function (a) { a.classList.toggle("active", !!view && a.getAttribute("href") === "#" + view.id); });
+      $(".nav").classList.remove("open");
+      window.dispatchEvent(new Event("resize"));
+    }
+    window.__viewStep = function (d) {
+      var i = curView ? views.indexOf(curView) : -1, n = Math.max(-1, Math.min(views.length - 1, i + d));
+      location.hash = n < 0 ? "#menu" : "#" + views[n].id;
+    };
+    window.addEventListener("hashchange", show);
+    var mb = $("#menuBtn");
+    if (mb) mb.addEventListener("click", function () { var n = $(".nav"); n.classList.toggle("open"); mb.setAttribute("aria-expanded", String(n.classList.contains("open"))); });
+    renderers.push(drawMenu, drawPagers);
+    show();
   })();
 
   setLang(lang);

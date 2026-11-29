@@ -3,8 +3,9 @@
    Art ids point to the gallery (art.js / art2.js / universe.js). */
 
 /* ---------- the map: r = orbit radius from the Sun (drawn off-canvas left), a = angle in degrees ---------- */
+window.PGCR = "https://www.bungie.net/img/destiny_content/pgcr/";
 window.COSMOS = [
-  { id: "mercury", r: 360, a: -22, s: 9, c: "#e8c77a",
+  { id: "mercury", img: "freeroam_mercury", ost: [{ v: "fH-yvKfXSdg", t: "Garden World" }, { v: "3m7DZMTpE1U", t: "The Wake" }], r: 360, a: -22, s: 9, c: "#e8c77a",
     name: { en: "Mercury", zh: "水星" }, kind: { en: "Inner planet · a Vex machine world", zh: "内行星 · Vex 的机器世界" },
     who: { en: "Vex · Osiris · the Lighthouse", zh: "Vex · 奥斯里斯 · 灯塔" }, when: { en: "Curse of Osiris · Season of Dawn", zh: "冥王诅咒 · 黎明赛季" },
     story: { en: "In the Golden Age Mercury was terraformed into a garden. The Vex turned it into a machine the size of a planet, a computer that simulates every possible future. Osiris, exiled from the City, spent years here mapping those futures inside the Infinite Forest.",
@@ -13,7 +14,7 @@ window.COSMOS = [
            zh: "同一颗行星，被画了两次。花园般的过去温暖、柔软、充满曲线；Vex 的未来是金色的、方正的、无尽重复的。把两张图放进下面的对比工具里，Vex 的全部概念不用一个字就出现了。" },
     art: ["CO1", "CO6", "CO2", "CO3", "CO4", "SE8", "SE9"] },
 
-  { id: "venus", r: 440, a: 25, s: 10, c: "#9fbf6a",
+  { id: "venus", img: "vault_of_glass", ost: [], r: 440, a: 25, s: 10, c: "#9fbf6a",
     name: { en: "Venus", zh: "金星" }, kind: { en: "Inner planet · jungle and Vex ruins", zh: "内行星 · 丛林与 Vex 遗迹" },
     who: { en: "Vex · Fallen · the Ishtar Collective", zh: "Vex · 堕落者 · 伊什塔学会" }, when: { en: "Destiny's first world, back in Renegades", zh: "最早的世界之一，在《反叛》中回归" },
     story: { en: "Venus held the Ishtar Academy, the Golden Age's greatest research campus, until the Vex arrived. Guardians first met the Vex here, in the Vault of Glass. Renegades returns to it as a dark, overgrown forest.",
@@ -22,7 +23,7 @@ window.COSMOS = [
            zh: "金星是一种潮湿的情绪：蓝绿色的雾、高大的树干、永远照不到地面的光。柔和边缘的密集竖线，让人感到被包围，而不是被威胁。" },
     art: ["RN4", "RN7", "RN1"] },
 
-  { id: "earth", r: 530, a: -5, s: 13, c: "#7fb0e0",
+  { id: "earth", img: "social_traveler", ost: [{ v: "U8ilLSEjlAQ", t: "The Farm" }, { v: "zYfe9caNqfA", t: "Journey" }], r: 530, a: -5, s: 13, c: "#7fb0e0",
     name: { en: "Earth", zh: "地球" }, kind: { en: "Home · the Last City, Cosmodrome, European Dead Zone", zh: "家园 · 最后的城市、发射基地、欧洲无人区" },
     who: { en: "Humanity · Guardians · Fallen · Cabal", zh: "人类 · 守护者 · 堕落者 · 卡巴尔" }, when: { en: "Always. The Red War begins here.", zh: "一直都在。猩红战争从这里开始。" },
     story: { en: "The Traveler hangs over the Last City, the one safe place left for humanity. Around it are the ruins of the Golden Age: the Cosmodrome's rusting launch pads in Russia, the forests of the European Dead Zone, and later the Pale Heart opening inside the Traveler itself.",
@@ -31,7 +32,7 @@ window.COSMOS = [
            zh: "地球被画成“废墟加希望”：被树穿过的断裂公路，以及永远悬在上方的白色圆球。一个高悬在画面上方的巨大圆形让人感到被保护，所以旅行者只要出现在画里，就能让画面安静下来。" },
     art: ["UV1", "UV2", "UV3", "UV6", "UV4", "UV5", "RW5", "RW4", "RW12"] },
 
-  { id: "moon", r: 548, a: -13, s: 6, c: "#c4c9d2", moon: "earth",
+  { id: "moon", img: "solo_luna", ost: [{ v: "_mK9LaglvtU", t: "Shadowkeep" }, { v: "EjNIh0viBIY", t: "Whispers in the Dark" }], r: 548, a: -13, s: 6, c: "#c4c9d2", moon: "earth",
     name: { en: "The Moon", zh: "月球" }, kind: { en: "Earth's moon · a Hive fortress", zh: "地球的卫星 · 邪魔的要塞" },
     who: { en: "Hive · Eris Morn · the Pyramid", zh: "邪魔 · 埃里斯·摩恩 · 金字塔" }, when: { en: "Shadowkeep · Season of the Witch · Crota's End", zh: "暗影要塞 · 女巫赛季 · 克洛塔的末日" },
     story: { en: "The Hive burrowed into the Moon long ago, and humanity's first great assault on them ended in disaster. In Shadowkeep a Pyramid ship is found buried under the surface, and the Scarlet Keep rises over the grey dust.",
@@ -40,7 +41,7 @@ window.COSMOS = [
            zh: "几乎没有颜色，所以出现的那几种颜色承载了一切：要塞的红、邪魔的绿。当调色盘如此安静时，一抹高饱和的颜色读起来就像警报。" },
     art: ["SK3", "SK6", "SK7", "SK11", "SK2", "SK10", "SE21"] },
 
-  { id: "mars", r: 620, a: 20, s: 10, c: "#e0533a",
+  { id: "mars", img: "free_roam_polaris", ost: [{ v: "dlw95ePSN1U", t: "A God on Mars" }, { v: "XndX9XsIUtI", t: "Lawless Frontier" }], r: 620, a: 20, s: 10, c: "#e0533a",
     name: { en: "Mars", zh: "火星" }, kind: { en: "Red planet · Rasputin's home", zh: "红色星球 · 拉斯普廷的家" },
     who: { en: "Rasputin · Hive · Cabal · Lucent Brood", zh: "拉斯普廷 · 邪魔 · 卡巴尔 · 光明邪魔族" }, when: { en: "Warmind · The Witch Queen · Renegades", zh: "战争思维 · 邪姬魅影 · 反叛" },
     story: { en: "Mars is where the Traveler first appeared. Under its frozen Hellas Basin sleeps Rasputin, the Warmind built to defend the solar system. A Hive god was frozen in the ice beside him, and later Savathûn's forces landed here too.",
@@ -49,7 +50,7 @@ window.COSMOS = [
            zh: "红色的岩石与白色的冰：两种从不相混的强烈颜色。《战争思维》又加入了机器的冷蓝。调色盘告诉你，这是一片边疆，同时炽热又冰冷。" },
     art: ["WM1", "WM2", "WM3", "WM5", "WQ15", "RN9", "RN5", "RN6"] },
 
-  { id: "reef", r: 705, a: -15, s: 9, c: "#b48cf0",
+  { id: "reef", img: "free_roam_tangled_shore", ost: [{ v: "1BNC_rnpFb0", t: "Tangled Shore" }, { v: "CuyBVE5z35M", t: "The Dreaming City" }], r: 705, a: -15, s: 9, c: "#b48cf0",
     name: { en: "The Reef", zh: "暗礁" }, kind: { en: "Asteroid belt · Tangled Shore and the Dreaming City", zh: "小行星带 · 纷争海岸与幽梦之城" },
     who: { en: "Awoken · Fallen outlaws · Mara Sov", zh: "觉醒者 · 堕落者亡命徒 · 玛拉·索维" }, when: { en: "Forsaken · Season of Plunder", zh: "遗落之族 · 掠夺赛季" },
     story: { en: "The Awoken built their kingdom in the asteroid belt. The Tangled Shore is its lawless edge, a junkyard of rocks tied together with chains where Cayde-6 died. Beyond it lies the Dreaming City, the Awoken's hidden home, caught in a curse that repeats every three weeks.",
@@ -58,7 +59,7 @@ window.COSMOS = [
            zh: "同一个民族，两个世界。海岸是棕色的、倾斜的、被绑在一起的；幽梦之城是紫色的、垂直的、洁白的。斜线让人感到不稳定和无法无天，竖线让人感到神圣。" },
     art: ["FS1", "FS2", "FS3", "FS4", "FS5", "FS9", "UV24"] },
 
-  { id: "io", r: 800, a: -7, s: 7, c: "#d8b04a",
+  { id: "io", img: "patrol_Io", ost: [], r: 800, a: -7, s: 7, c: "#d8b04a",
     name: { en: "Io", zh: "木卫一" }, kind: { en: "Moon of Jupiter · where the Traveler was last touching", zh: "木星的卫星 · 旅行者最后触碰之地" },
     who: { en: "Taken · Asher Mir · the Pyramidion", zh: "被掠夺者 · 阿什·米尔 · 锥塔" }, when: { en: "Red War · Season of Arrivals", zh: "猩红战争 · 来临赛季" },
     story: { en: "Io was the last place the Traveler terraformed before the Collapse, so it is holy ground. In Season of Arrivals the Pyramid ships came here first, and the Cradle became a place where Light and Darkness touched.",
@@ -67,7 +68,7 @@ window.COSMOS = [
            zh: "硫磺般的黄色与异星岩石，加上看起来被小心安放的黄金时代建筑。这种颜色足够陌生，让你始终记得自己离家很远。" },
     art: ["RW6", "SE3"] },
 
-  { id: "europa", r: 810, a: 7, s: 8, c: "#7ad4ff",
+  { id: "europa", img: "solo_europa", ost: [{ v: "FLhpRDhZSCk", t: "Europa" }, { v: "qBIJFTPPp-8", t: "Deep Stone Lullaby" }], r: 810, a: 7, s: 8, c: "#7ad4ff",
     name: { en: "Europa", zh: "木卫二" }, kind: { en: "Moon of Jupiter · Clovis Bray's frozen labs", zh: "木星的卫星 · 克洛维斯·布瑞的冰封实验室" },
     who: { en: "Fallen House of Salvation · Vex · Braytech", zh: "堕落者救赎家族 · Vex · 布瑞科技" }, when: { en: "Beyond Light · Season of the Splicer · Episode: Heresy", zh: "凌光之刻 · 拼接者赛季 · 篇章：异端" },
     story: { en: "Under Europa's ice, Clovis Bray built the labs where the Exos were made. A Pyramid ship sits on the surface, and Eramis's Fallen took the power of Stasis from it. This is where Guardians first learned to wield the Darkness.",
@@ -76,7 +77,7 @@ window.COSMOS = [
            zh: "蓝白色的雪、紫色的天空、黑色的金字塔。冷色会让画面慢下来。空荡的实验室恰与邪魔的坟墓相反：干净、圆润、安静，带着被遗弃之物特有的美。" },
     art: ["BL1", "BL2", "BL3", "BL4", "BL6", "BL7", "BL8", "BL9"] },
 
-  { id: "titan", r: 885, a: -6, s: 8, c: "#6d9fb0",
+  { id: "titan", img: "patrol_titan", ost: [{ v: "61KaFaXWilo", t: "Titan" }], r: 885, a: -6, s: 8, c: "#6d9fb0",
     name: { en: "Titan", zh: "土卫六" }, kind: { en: "Moon of Saturn · a drowned ocean city", zh: "土星的卫星 · 被淹没的海上城市" },
     who: { en: "Hive · Sloane · the New Pacific Arcology", zh: "邪魔 · 斯隆 · 新太平洋生态园区" }, when: { en: "Red War · Season of the Deep", zh: "猩红战争 · 深渊赛季" },
     story: { en: "The New Pacific Arcology was a Golden Age city built on stilts above a methane sea. The Hive have overgrown its towers with their own organic architecture. In Season of the Deep, Guardians dive into the ocean below.",
@@ -85,7 +86,7 @@ window.COSMOS = [
            zh: "干净的人类塔楼被邪魔的生长物慢慢吞没：整个系列的核心对比——有机与几何——浓缩在一张画里。海洋与风暴让一切都保持灰绿而沉重。" },
     art: ["RW8", "RW9", "SE16", "SE17"] },
 
-  { id: "dreadnaught", r: 905, a: 8, s: 7, c: "#9bd36a",
+  { id: "dreadnaught", img: "raid_kings_fall", ost: [], r: 905, a: 8, s: 7, c: "#9bd36a",
     name: { en: "The Dreadnaught", zh: "无畏战舰" }, kind: { en: "Rings of Saturn · Oryx's ship", zh: "土星环 · 欧里克斯的战舰" },
     who: { en: "Hive · Taken · Eris Morn", zh: "邪魔 · 被掠夺者 · 埃里斯·摩恩" }, when: { en: "Episode: Heresy", zh: "篇章：异端" },
     story: { en: "Oryx, the Taken King, brought this vast Hive ship into the solar system. Guardians killed him aboard it a decade ago. In Episode: Heresy it wakes again, and Eris Morn has to face the Hive's own magic.",
@@ -94,7 +95,7 @@ window.COSMOS = [
            zh: "一座被建成武器的大教堂。每个表面都尖锐，肋骨像管风琴一样重复，绿光从下方照来。从下方来的光在我们眼中是不对劲的，因为真实的光来自天空。" },
     art: ["EP10", "EP11", "EP12", "EP13", "EP15"] },
 
-  { id: "nessus", r: 975, a: 11, s: 8, c: "#c9302c",
+  { id: "nessus", img: "patrol_nessus", ost: [{ v: "vu1UndnuC70", t: "Nessus" }], r: 975, a: 11, s: 8, c: "#c9302c",
     name: { en: "Nessus", zh: "涅索斯" }, kind: { en: "Centaur planetoid · being turned into a Vex machine", zh: "半人马小行星 · 正被改造成 Vex 机器" },
     who: { en: "Vex · Fallen · Cabal · Failsafe", zh: "Vex · 堕落者 · 卡巴尔 · 智能失效保险" }, when: { en: "Red War · Season of the Wish", zh: "猩红战争 · 许愿赛季" },
     story: { en: "Nessus is slowly being converted by the Vex into a machine. Red Vex-made trees grow over it, and the wreck of the colony ship Exodus Black lies in its forests with its talkative AI, Failsafe.",
@@ -103,7 +104,7 @@ window.COSMOS = [
            zh: "一片被涂错颜色的森林。把绿色换成红色，每一棵熟悉的树都变得陌生。颜色可以在不改变任何形状的情况下改变意义。" },
     art: ["RW7", "RW11"] },
 
-  { id: "leviathan", r: 980, a: -11, s: 7, c: "#e6c46a",
+  { id: "leviathan", img: "dungeon_duality", ost: [{ v: "5UBijGFzNAw", t: "Leviathan" }], r: 980, a: -11, s: 7, c: "#e6c46a",
     name: { en: "The Leviathan", zh: "利维坦" }, kind: { en: "Calus's planet-eating pleasure ship", zh: "卡鲁斯吞噬行星的享乐之舰" },
     who: { en: "Calus · Cabal Loyalists", zh: "卡鲁斯 · 卡巴尔效忠派" }, when: { en: "Red War raid · Season of Opulence", zh: "猩红战争突袭 · 奢华赛季" },
     story: { en: "Emperor Calus, exiled from the Cabal throne, built a ship that eats planets and filled it with gardens, baths and games. He invites Guardians aboard to entertain him and to prove themselves worthy.",
@@ -112,7 +113,7 @@ window.COSMOS = [
            zh: "黄金、对称与过剩。一切都以皇帝为中心。当一个人站在中轴线上时，对称就读成了权力。" },
     art: ["RW10", "RW13", "RW14", "SE1"] },
 
-  { id: "neptune", r: 1070, a: 0, s: 12, c: "#ff3fa4",
+  { id: "neptune", img: "neomuna_mission_veil", ost: [{ v: "OeEeyDQccyE", t: "Lightfall" }], r: 1070, a: 0, s: 12, c: "#ff3fa4",
     name: { en: "Neptune · Neomuna", zh: "海王星 · 内欧姆那" }, kind: { en: "Outer planet · a hidden neon city", zh: "外行星 · 隐藏的霓虹之城" },
     who: { en: "Cloud Striders · Shadow Legion · Calus", zh: "云端行者 · 暗影军团 · 卡鲁斯" }, when: { en: "Lightfall", zh: "光陨之秋" },
     story: { en: "During the Collapse a group of humans fled to Neptune and built Neomuna, a city that survived in secret. Its people live digitally in a virtual world, protected by a few Cloud Striders. The Witness's fleet arrives to look for the Veil hidden here.",
@@ -121,7 +122,7 @@ window.COSMOS = [
            zh: "《命运》里唯一的霓虹。深蓝底上的粉色与青色，柔和圆润的塔楼天际线。在多年的废墟之后，这种明亮乐观的调色本身就是惊喜：这就是黄金时代本可以成为的样子。" },
     art: ["LF1", "LF6", "LF7", "LF11", "LF2", "LF9"] },
 
-  { id: "kepler", r: 1170, a: -9, s: 10, c: "#d99a5b",
+  { id: "kepler", img: "kepler_freeroam", ost: [{ v: "ei_fmBvohGo", t: "An Invitation" }, { v: "sBeze3zWRdI", t: "The Grand Design" }], r: 1170, a: -9, s: 10, c: "#d99a5b",
     name: { en: "Kepler", zh: "开普勒" }, kind: { en: "Beyond Neptune · a planet that bends physics", zh: "海王星之外 · 弯曲物理规律的星球" },
     who: { en: "Lodi · the Nine · Fallen House of Exile", zh: "洛迪 · 玖 · 堕落者流放家族" }, when: { en: "The Edge of Fate", zh: "宿命边缘" },
     story: { en: "At the edge of the solar system sits Kepler, a planet linked to the Nine and to dark matter. Gravity and matter behave strangely here. It opens the Fate Saga, Destiny's next long story after the Light and Darkness saga ended.",
@@ -133,28 +134,28 @@ window.COSMOS = [
 
 /* places outside ordinary space; "via" draws a dashed line to where you enter from */
 window.REALMS = [
-  { id: "paleheart", via: "earth", c: "#f3efe2", name: { en: "The Pale Heart", zh: "苍白之心" }, kind: { en: "Inside the Traveler", zh: "旅行者内部" },
+  { id: "paleheart", img: "tfs_m5", ost: [{ v: "en-e9G6DfBo", t: "The Pale Heart" }], via: "earth", c: "#f3efe2", name: { en: "The Pale Heart", zh: "苍白之心" }, kind: { en: "Inside the Traveler", zh: "旅行者内部" },
     who: { en: "The Witness · Dread · Cayde-6's memory", zh: "见证者 · 恐惧 · 凯德6号的记忆" }, when: { en: "The Final Shape", zh: "终焉之形" },
     story: { en: "The Witness forced its way into the Traveler, so the Guardians followed it inside. The Pale Heart is a landscape built from the memories of everyone who has carried Light, slowly being calcified into the Witness's Final Shape.",
              zh: "见证者强行闯入旅行者，守护者便追进了里面。苍白之心是由所有曾承载光能之人的记忆构成的风景，正被慢慢钙化成见证者的“终焉之形”。" },
     see: { en: "Flowers and monoliths in the same picture. Soft, colourful, irregular life below; black, perfectly smooth geometry above. This is the whole series reduced to two kinds of shape.",
            zh: "花朵与巨石出现在同一幅画里。下方是柔软、多彩、不规则的生命；上方是黑色、完美平滑的几何体。这就是被简化成两种形状的整个系列。" },
     art: ["TF1", "TF8", "TF5", "TF9", "TF12", "TF3", "TF14"] },
-  { id: "blackgarden", via: "moon", c: "#b51f24", name: { en: "The Black Garden", zh: "黑暗花园" }, kind: { en: "A Vex garden outside time", zh: "时间之外的 Vex 花园" },
+  { id: "blackgarden", img: "mission_starcrossed", ost: [{ v: "Ia5_DpxVBbs", t: "Eden" }], via: "moon", c: "#b51f24", name: { en: "The Black Garden", zh: "黑暗花园" }, kind: { en: "A Vex garden outside time", zh: "时间之外的 Vex 花园" },
     who: { en: "Vex · the Black Heart", zh: "Vex · 黑暗之心" }, when: { en: "Shadowkeep · Garden of Salvation", zh: "暗影要塞 · 救赎花园" },
     story: { en: "The Black Garden is where the Vex worship the Darkness. In Shadowkeep the Pyramid under the Moon leads back into it, and the raid Garden of Salvation climbs toward its heart.",
              zh: "黑暗花园是 Vex 崇拜黑暗的地方。在《暗影要塞》中，月球下的金字塔再次通向那里，突袭“救赎花园”则一路攀向它的核心。" },
     see: { en: "Machines covered in roses. Red flowers on black and bronze turn a machine temple into a garden, and the result is beautiful and uneasy at once.",
            zh: "被玫瑰覆盖的机器。黑色与青铜上的红色花朵把一座机器神殿变成了花园，结果既美又让人不安。" },
     art: ["SK8", "SK9", "SK4"] },
-  { id: "throneworld", via: "mars", c: "#9fbf3b", name: { en: "Savathûn's Throne World", zh: "萨瓦图恩的王座世界" }, kind: { en: "A pocket dimension built by a god", zh: "神明建造的口袋维度" },
+  { id: "throneworld", img: "strike_birthplace", ost: [{ v: "0GZNwp3yXPY", t: "Lucent World" }, { v: "qd_hbeiEKgU", t: "Hidden Truth" }], via: "mars", c: "#9fbf3b", name: { en: "Savathûn's Throne World", zh: "萨瓦图恩的王座世界" }, kind: { en: "A pocket dimension built by a god", zh: "神明建造的口袋维度" },
     who: { en: "Savathûn · Lucent Brood · Scorn", zh: "萨瓦图恩 · 光明邪魔族 · 嗤魅" }, when: { en: "The Witch Queen", zh: "邪姬魅影" },
     story: { en: "Every Hive god keeps a Throne World, a realm shaped by its will. Savathûn, the Witch Queen, stole the Light, and her world is a swamp of lies, golden palaces and Hive cathedrals growing out of marsh.",
              zh: "每位邪魔之神都拥有一个王座世界，一个按照其意志塑造的领域。邪姬萨瓦图恩偷走了光能，她的世界是一片谎言的沼泽：金色的宫殿与从泥沼中生长出来的邪魔大教堂。" },
     see: { en: "Hive architecture with Light colours. Gold and green together are confusing on purpose: the palette itself lies, just like its owner.",
            zh: "带着光能颜色的邪魔建筑。金色与绿色放在一起，刻意制造困惑：调色本身就在说谎，正如它的主人。" },
     art: ["WQ1", "WQ2", "WQ4", "WQ10", "WQ12", "WQ13", "WQ16"] },
-  { id: "eternity", via: null, c: "#7b6cff", name: { en: "Eternity", zh: "永恒" }, kind: { en: "Xûr's stage between worlds", zh: "仄的世界之间的舞台" },
+  { id: "eternity", img: "supercluster_vendor", ost: [], via: null, c: "#7b6cff", name: { en: "Eternity", zh: "永恒" }, kind: { en: "Xûr's stage between worlds", zh: "仄的世界之间的舞台" },
     who: { en: "Xûr · Starhorse · the Nine", zh: "仄 · 星马 · 玖" }, when: { en: "Bungie 30th Anniversary · Dares of Eternity", zh: "Bungie 30 周年 · 永恒挑战" },
     story: { en: "The Nine's agent Xûr hosts a game show in a place outside the solar system, with a talking horse as co-host. It is the most playful place in Destiny.",
              zh: "玖的使者仄在太阳系之外的地方主持一档游戏节目，搭档是一匹会说话的马。这是《命运》里最好玩的地方。" },
