@@ -38,8 +38,8 @@ window.SAGA = [
     title: { en: "The Last City and its Guardians", zh: "最后的城市与守护者" },
     story: { en: "Risen from the dead, the first Guardians fought as warlords in the Dark Age, until some chose to protect people instead. They built the Last City under the silent Traveler and founded the Vanguard and the Tower. At the Twilight Gap they held the walls against the Fallen. Legends from this era, gunslingers and outlaws, still shape Guardian culture.",
              zh: "从死亡中复生的第一批守护者，在黑暗时代曾是割据一方的军阀，直到一些人选择转而保护人们。他们在沉寂的旅行者下方建起了最后的城市，成立了先锋队和高塔。在暮光隘口，他们守住了城墙，击退了堕落者。这个时代的传说，那些枪手与亡命徒，仍在塑造守护者的文化。" },
-    design: { en: "The City is drawn as a low, warm, horizontal sprawl under a high, pale sphere: Bang's recipe for safety. The Tower adds a vertical, heroic element. The gunslinger stories gave Destiny its Western flavour: cloaks, revolvers, feathers and duels.",
-              zh: "城市被画成一片低矮、温暖、水平延展的城区，上方是一个高悬而苍白的球体：这正是 Bang 的“安全感”配方。高塔则加入了垂直而英雄化的元素。枪手传说给了《命运》西部片的味道：斗篷、左轮、羽毛与决斗。" },
+    design: { en: "The City is drawn as a low, warm, horizontal sprawl under a high, pale sphere: the classic recipe for safety. The Tower adds a vertical, heroic element. The gunslinger stories gave Destiny its Western flavour: cloaks, revolvers, feathers and duels.",
+              zh: "城市被画成一片低矮、温暖、水平延展的城区，上方是一个高悬而苍白的球体：这正是经典的“安全感”配方。高塔则加入了垂直而英雄化的元素。枪手传说给了《命运》西部片的味道：斗篷、左轮、羽毛与决斗。" },
     art: ["UV2", "UV3", "UV6", "UV7"], arms: ["Gjallarhorn", "The Last Word", "Hawkmoon"] },
 
   { id: "redwar", era: { en: "2017 · The Red War", zh: "2017 · 猩红战争" }, c: "#e05a4a",

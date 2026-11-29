@@ -55,7 +55,7 @@
     $$(".nav-links a").forEach(function (a) { a.classList.toggle("active", a.getAttribute("href") === "#" + cur); });
   }, { passive: true });
 
-  /* ================= Bang playground ================= */
+  /* ================= shape sandbox ================= */
   (function bang() {
     var svg = $("#bangSvg"); if (!svg) return;
     function val(n) { var r = $('input[name="' + n + '"]:checked'); return r ? r.value : null; }
@@ -567,6 +567,161 @@
       }).join("");
     }
     wireThumbs(el);
+    renderers.push(draw);
+  })();
+
+  /* ================= cosmos: the solar-system map ================= */
+  (function cosmos() {
+    var svg = $("#cosmosSvg"), panel = $("#cosmosPanel"), list = $("#cosmosList"); if (!svg || !window.COSMOS) return;
+    var CX = -240, CY = 300, K = 1.1, cur = "earth";
+    var RP = { paleheart: [330, 58], blackgarden: [432, 300], throneworld: [492, 572], eternity: [1012, 530] };
+    var pos = {};
+    COSMOS.forEach(function (d) {
+      var t = d.a * Math.PI / 180; pos[d.id] = [CX + d.r * Math.cos(t), CY + d.r * K * Math.sin(t)];
+    });
+    pos.moon = [pos.earth[0] + 20, pos.earth[1] - 30];
+    REALMS.forEach(function (d) { pos[d.id] = RP[d.id]; });
+    var all = COSMOS.concat(REALMS);
+    function byId(id) { return all.filter(function (d) { return d.id === id; })[0]; }
+    function draw() {
+      var h = '<defs><radialGradient id="sunG"><stop offset="0" stop-color="#fff6d8"/><stop offset=".35" stop-color="#f3c96a" stop-opacity=".9"/><stop offset="1" stop-color="#f3c96a" stop-opacity="0"/></radialGradient></defs>';
+      h += '<circle cx="' + CX + '" cy="' + CY + '" r="420" fill="url(#sunG)" opacity=".55"/>';
+      h += '<text class="cz-sun" x="16" y="' + (CY + 4) + '">' + L("SUN", "太阳") + "</text>";
+      var orbits = {}; COSMOS.forEach(function (d) { if (!d.moon) orbits[Math.round(d.r / 10) * 10] = 1; });
+      [805, 895].forEach(function (r) { orbits[r] = 1; });
+      Object.keys(orbits).forEach(function (r) { h += '<ellipse class="cz-orbit" cx="' + CX + '" cy="' + CY + '" rx="' + r + '" ry="' + (r * K) + '"/>'; });
+      h += '<ellipse class="cz-belt" cx="' + CX + '" cy="' + CY + '" rx="705" ry="' + (705 * K) + '"/>';
+      /* Jupiter and Saturn as context, not destinations */
+      h += '<circle class="cz-giant" cx="' + (CX + 805) + '" cy="' + CY + '" r="24"/><text class="cz-ctx" x="' + (CX + 805) + '" y="' + (CY + 44) + '">' + L("Jupiter", "木星") + "</text>";
+      h += '<ellipse class="cz-ring" cx="' + (CX + 895) + '" cy="' + CY + '" rx="34" ry="8"/><circle class="cz-giant" cx="' + (CX + 895) + '" cy="' + CY + '" r="18"/><text class="cz-ctx" x="' + (CX + 895) + '" y="' + (CY + 40) + '">' + L("Saturn", "土星") + "</text>";
+      REALMS.forEach(function (d) { if (d.via) { var a = pos[d.via], b = pos[d.id]; h += '<line class="cz-via" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '" style="--c:' + d.c + '"/>'; } });
+      all.forEach(function (d) {
+        var p = pos[d.id], realm = !d.r, s = realm ? 11 : d.s, sel = d.id === cur;
+        var shape = realm ? '<rect x="' + (-s) + '" y="' + (-s) + '" width="' + (2 * s) + '" height="' + (2 * s) + '" transform="rotate(45)" class="cz-body"/>' : '<circle r="' + s + '" class="cz-body"/>';
+        var ly = (d.id === "moon" || d.id === "paleheart" || p[1] > 520) ? -(s + 10) : s + 20;
+        h += '<g class="cz-node' + (realm ? " realm" : "") + (sel ? " sel" : "") + '" data-id="' + d.id + '" transform="translate(' + p[0].toFixed(1) + " " + p[1].toFixed(1) + ')" style="--c:' + d.c + '" tabindex="0" role="button" aria-label="' + esc(d.name.en) + '">' +
+          '<circle r="' + (s + 12) + '" class="cz-halo"/>' + shape + '<text y="' + ly + '">' + esc(d.name[lang]) + "</text></g>";
+      });
+      svg.innerHTML = h;
+      list.innerHTML = all.map(function (d) { return '<button type="button" role="tab" data-id="' + d.id + '" aria-selected="' + (d.id === cur) + '" style="--c:' + d.c + '">' + esc(d.name[lang]) + "</button>"; }).join("");
+      var d = byId(cur);
+      panel.style.setProperty("--c", d.c);
+      panel.innerHTML = '<div class="cz-text"><p class="cz-kind">' + esc(d.kind[lang]) + "</p><h3>" + esc(d.name[lang]) + '</h3><dl><dt>' + L("Who", "谁在这里") + "</dt><dd>" + esc(d.who[lang]) + "</dd><dt>" + L("When", "何时") + "</dt><dd>" + esc(d.when[lang]) + "</dd></dl><p>" + esc(d.story[lang]) + '</p><p class="cz-see"><b>' + L("How to look", "怎么看") + "</b>" + esc(d.see[lang]) + "</p></div>" + thumbs(d.art, "thumbs cz-thumbs");
+    }
+    function go(id) { if (!byId(id)) return; cur = id; draw(); }
+    svg.addEventListener("click", function (e) { var g = e.target.closest(".cz-node"); if (g) go(g.dataset.id); });
+    svg.addEventListener("keydown", function (e) { var g = e.target.closest(".cz-node"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); go(g.dataset.id); var n = svg.querySelector('[data-id="' + g.dataset.id + '"]'); if (n) n.focus(); } });
+    list.addEventListener("click", function (e) { var b = e.target.closest("[data-id]"); if (b) go(b.dataset.id); });
+    wireThumbs(panel);
+    renderers.push(draw);
+  })();
+
+  /* ================= toolbox ================= */
+  (function toolbox() {
+    var tabs = $$(".tool-tabs [data-tool]"); if (!tabs.length) return;
+    tabs.forEach(function (t) {
+      t.addEventListener("click", function () {
+        tabs.forEach(function (x) { x.setAttribute("aria-selected", String(x === t)); });
+        $$(".tool[data-pane]").forEach(function (p) { p.hidden = p.dataset.pane !== t.dataset.tool; });
+      });
+    });
+
+    /* --- seeing lab --- */
+    var MODES = [
+      { id: "orig", en: "Original", zh: "原图", f: function () { return "none"; },
+        r: { en: "Start here. Look for ten seconds and notice where your eye lands first, and where it goes next. Then try the other ways of looking and see whether the answer changes.", zh: "从这里开始。看十秒钟，注意你的视线最先落在哪里，接着又去了哪里。然后试试其他的观看方式，看看答案会不会改变。" } },
+      { id: "squint", en: "Squint", zh: "眯眼看", range: { en: "How hard you squint", zh: "眯眼的程度" }, f: function (v) { return "blur(" + (v * 0.12).toFixed(1) + "px) contrast(1.15)"; },
+        r: { en: "Painters squint to kill the detail. What survives is the composition: three to five big shapes. If a picture still reads when blurred, it was built on a strong idea, not on decoration.", zh: "画家眯起眼睛来消灭细节。留下来的就是构图：三到五个大形状。如果一幅画模糊之后仍然能读懂，说明它建立在一个强有力的想法上，而不是装饰上。" } },
+      { id: "value", en: "Values only", zh: "只看明暗", range: { en: "Contrast", zh: "对比度" }, f: function (v) { return "grayscale(1) contrast(" + (0.7 + v / 80).toFixed(2) + ")"; },
+        r: { en: "Take the colour away and see if the picture still works. Most of what we call mood is really light and dark: where the brightest spot is, how much of the frame is in shadow.", zh: "把颜色拿掉，看这幅画是否依然成立。我们所说的“氛围”，大多其实是明与暗：最亮的点在哪里，画面有多少落在阴影里。" } },
+      { id: "notan", en: "Black & white", zh: "黑白二分", range: { en: "Threshold", zh: "阈值" }, f: function (v) { return "grayscale(1) brightness(" + (0.5 + v / 70).toFixed(2) + ") contrast(30)"; },
+        r: { en: "Push every pixel to black or white. The Japanese call this notan. You see the silhouettes the artist planned, and how the light and dark shapes lock together like a puzzle.", zh: "把每个像素推到纯黑或纯白。日本人称之为“濃淡”（notan）。你会看到美术师规划的剪影，以及明暗形状如何像拼图一样咬合在一起。" } },
+      { id: "mass", en: "Colour masses", zh: "色块", range: { en: "Blur", zh: "模糊" }, f: function (v) { return "blur(" + (6 + v * 0.3).toFixed(0) + "px) saturate(1.6)"; },
+        r: { en: "Blur hard and only the colour plan is left. Count the colours: usually there is one big area of a quiet colour and one small spot of a loud one. The small spot is where the story is.", zh: "用力模糊，只剩下色彩规划。数一数颜色：通常有一大片安静的颜色，和一小块响亮的颜色。那一小块，就是故事所在。" } },
+      { id: "mirror", en: "Mirror", zh: "镜像", f: function () { return "none"; }, flip: true,
+        r: { en: "Artists flip their canvas to see it fresh. If the mirrored picture suddenly feels off balance or moves the other way, the original had a direction built into it: most of us read left to right.", zh: "画家会把画布翻过来，用新鲜的眼睛看它。如果镜像后的画突然失去平衡，或者向另一个方向移动，说明原图内置了方向：我们大多习惯从左往右读。" } },
+      { id: "grid", en: "Thirds & centre", zh: "三分线与中线", f: function () { return "none"; }, grid: true,
+        r: { en: "Lay a grid over the picture. Where do the horizon and the main subject sit? Centred subjects feel still and important; subjects on a third feel like they are going somewhere.", zh: "在画面上铺一层网格。地平线和主体在哪里？居中的主体显得静止而重要；落在三分线上的主体，像是正要去往某处。" } }
+    ];
+    var picks = $("#labPicks"), img = $("#labImg"), stage = $("#labStage"), modes = $("#labModes"), range = $("#labRange"), read = $("#labRead");
+    var pick = (window.LAB_PICKS || [])[0], mode = "squint";
+    function labDraw() {
+      if (!picks) return;
+      picks.innerHTML = LAB_PICKS.map(function (id) { var a = ART_INDEX[id]; if (!a) return ""; return '<button type="button" data-pick="' + id + '" aria-pressed="' + (id === pick) + '" aria-label="' + esc(a.title.en) + '"><img loading="lazy" src="' + a.img + '" alt=""></button>'; }).join("");
+      modes.innerHTML = MODES.map(function (m) { return '<button type="button" role="radio" data-mode="' + m.id + '" aria-checked="' + (m.id === mode) + '">' + m[lang] + "</button>"; }).join("");
+      var a = ART_INDEX[pick]; if (a && img.getAttribute("src") !== a.img) { img.src = a.img; img.alt = a.title.en; }
+      apply();
+    }
+    function apply() {
+      var m = MODES.filter(function (x) { return x.id === mode; })[0], v = +range.value;
+      img.style.filter = m.f(v); img.style.transform = m.flip ? "scaleX(-1)" : "";
+      stage.classList.toggle("show-grid", !!m.grid);
+      $("#labRangeWrap").hidden = !m.range; if (m.range) $("#labRangeLbl").textContent = m.range[lang];
+      var a = ART_INDEX[pick];
+      read.innerHTML = "<p>" + esc(m.r[lang]) + '</p><p class="lab-cap">' + (a ? esc(a.title[lang]) + " · " + esc(a.artist) : "") + "</p>";
+    }
+    if (picks) {
+      picks.addEventListener("click", function (e) { var b = e.target.closest("[data-pick]"); if (b) { pick = b.dataset.pick; labDraw(); } });
+      modes.addEventListener("click", function (e) { var b = e.target.closest("[data-mode]"); if (b) { mode = b.dataset.mode; range.value = 60; labDraw(); } });
+      range.addEventListener("input", apply);
+      img.addEventListener("click", function () { openLB(LAB_PICKS, LAB_PICKS.indexOf(pick)); });
+      renderers.push(labDraw);
+    }
+
+    /* --- before / after --- */
+    var cp = $("#cmpPicks"), ci = 0;
+    function cmpDraw() {
+      if (!cp || !window.PAIRS) return;
+      cp.innerHTML = PAIRS.map(function (p, i) { return '<button type="button" data-ci="' + i + '" aria-pressed="' + (i === ci) + '">' + esc(p.t[lang]) + "</button>"; }).join("");
+      var p = PAIRS[ci], A = ART_INDEX[p.a], B = ART_INDEX[p.b];
+      $("#cmpA").src = A.img; $("#cmpA").alt = A.title.en; $("#cmpB").src = B.img; $("#cmpB").alt = B.title.en;
+      $("#cmpNote").innerHTML = "<b>" + esc(A.title[lang]) + "</b> " + L("(left)", "（左）") + " · <b>" + esc(B.title[lang]) + "</b> " + L("(right)", "（右）") + " — " + esc(p.note[lang]);
+      cmpSet();
+    }
+    function cmpSet() { var v = $("#cmpRange").value; $("#cmpBWrap").style.clipPath = "inset(0 0 0 " + v + "%)"; $("#cmpHandle").style.left = v + "%"; }
+    if (cp) {
+      cp.addEventListener("click", function (e) { var b = e.target.closest("[data-ci]"); if (b) { ci = +b.dataset.ci; cmpDraw(); } });
+      $("#cmpRange").addEventListener("input", cmpSet);
+      renderers.push(cmpDraw);
+    }
+
+    /* --- ten years of colour --- */
+    var pt = $("#palTime");
+    function palDraw() {
+      if (!pt) return;
+      pt.innerHTML = ART.map(function (c, i) {
+        return '<button type="button" class="pal-row" data-ch="' + i + '"><span class="pal-y">' + esc(String(c.year)) + '</span><span class="pal-n">' + esc(c.name[lang]) + '</span><span class="pal-sw">' + c.pal.map(function (p) { return '<i style="background:' + p + '" title="' + p + '"></i>'; }).join("") + "</span></button>";
+      }).join("");
+    }
+    if (pt) {
+      pt.addEventListener("click", function (e) {
+        var b = e.target.closest("[data-ch]"); if (!b) return;
+        var r = $('#galRail [data-i="' + b.dataset.ch + '"]'); if (r) r.click();
+        $("#gallery").scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+      });
+      renderers.push(palDraw);
+    }
+  })();
+
+  /* ================= cast ================= */
+  (function cast() {
+    var grid = $("#castGrid"), tabs = $("#castTabs"); if (!grid || !window.CAST) return;
+    var side = "all", upd = scroller($(".cast-scroller"), grid);
+    var SIDES = [["all", "All", "全部", "#e8c46a"], ["light", "Light", "光", "#f3e3b0"], ["between", "In between", "之间", "#b48cf0"], ["dark", "Darkness", "暗", "#9bd36a"]];
+    function draw() {
+      tabs.innerHTML = SIDES.map(function (s) { return '<button type="button" role="tab" data-side="' + s[0] + '" aria-selected="' + (s[0] === side) + '" style="--c:' + s[3] + '">' + (lang === "zh" ? s[2] : s[1]) + "</button>"; }).join("");
+      var cs = CAST.filter(function (c) { return side === "all" || c.side === side; });
+      grid.innerHTML = cs.map(function (c) {
+        var a = ART_INDEX[c.img]; var col = SIDES.filter(function (s) { return s[0] === c.side; })[0][3];
+        return '<div class="cast-card" style="--c:' + col + '"><button type="button" class="cast-inner" aria-label="' + esc(c.n.en) + '"><span class="cast-front"><img loading="lazy" draggable="false" src="' + (a ? a.img : "") + '" alt=""><span class="cast-name"><b>' + esc(c.n[lang]) + "</b>" + esc(c.role[lang]) + '</span><span class="cast-hint">' + L("Flip ↻", "翻转 ↻") + '</span></span><span class="cast-back"><b>' + esc(c.n[lang]) + "</b><span>" + esc(c.read[lang]) + '</span><span class="cast-src">' + (a ? L("Art: ", "图：") + esc(a.title[lang]) + " · " + esc(a.artist) : "") + '</span><span class="cast-open" data-art="' + c.img + '">' + L("View the art →", "查看原画 →") + "</span></span></button></div>";
+      }).join("");
+      grid.scrollLeft = 0; upd();
+    }
+    tabs.addEventListener("click", function (e) { var b = e.target.closest("[data-side]"); if (b) { side = b.dataset.side; draw(); } });
+    grid.addEventListener("click", function (e) {
+      var o = e.target.closest("[data-art]"); if (o) { e.stopPropagation(); openLB([o.dataset.art], 0); return; }
+      var c = e.target.closest(".cast-card"); if (c) c.classList.toggle("flipped");
+    });
     renderers.push(draw);
   })();
 

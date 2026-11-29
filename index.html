@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23f4efe2'/%3E%3Cpath d='M16 5 L14 16 L18 27' stroke='%2307080c' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -21,12 +21,14 @@
   </a>
   <ul class="nav-links">
     <li><a href="#question"><span lang="en">Question</span><span lang="zh">问题</span></a></li>
-    <li><a href="#lens"><span lang="en">Lens</span><span lang="zh">方法</span></a></li>
+    <li><a href="#cosmos"><span lang="en">Universe</span><span lang="zh">宇宙</span></a></li>
+    <li><a href="#lens"><span lang="en">Tools</span><span lang="zh">工具箱</span></a></li>
     <li><a href="#gallery"><span lang="en">Gallery</span><span lang="zh">作品集</span></a></li>
         <li><a href="#ost"><span lang="en">Soundtrack</span><span lang="zh">原声</span></a></li>
     <li><a href="#factions"><span lang="en">Factions</span><span lang="zh">种族</span></a></li>
     <li><a href="#atlas"><span lang="en">Atlas</span><span lang="zh">文明</span></a></li>
     <li><a href="#arsenal"><span lang="en">Arsenal</span><span lang="zh">武器</span></a></li>
+    <li><a href="#cast"><span lang="en">Cast</span><span lang="zh">人物</span></a></li>
     <li><a href="#lore"><span lang="en">Saga</span><span lang="zh">传奇</span></a></li>
     <li><a href="#talk"><span lang="en">Discuss</span><span lang="zh">讨论</span></a></li>
   </ul>
@@ -107,17 +109,70 @@
 <hr class="rule">
 
 <!-- ============ 02 LENS: PICTURE THIS ============ -->
+<!-- ============ COSMOS ============ -->
+<section id="cosmos" data-slide>
+  <div class="wrap reveal">
+    <p class="eyebrow">02 · <span lang="en">The whole universe on one map</span><span lang="zh">一张地图上的整个宇宙</span></p>
+    <h2><span lang="en">A tour of the Destiny 2 solar system</span><span lang="zh">漫游《命运2》的太阳系</span></h2>
+    <div class="narrow">
+      <p><span lang="en">Destiny is set in our own solar system, a few centuries from now, plus a handful of places that are not in space at all. Every destination has its own palette and its own kind of shape, so the map is also a colour chart. Click a world to travel there; the dashed lines lead to realms you can only enter from somewhere else.</span><span lang="zh">《命运》发生在几个世纪之后的我们自己的太阳系，外加几个根本不在太空中的地方。每个目的地都有自己的调色盘和自己的形状，所以这张地图同时也是一张色卡。点击一个世界前往那里；虚线通向那些只能从别处进入的领域。</span></p>
+    </div>
+    <div class="cosmos">
+      <div class="cosmos-map">
+        <svg id="cosmosSvg" viewBox="0 0 1100 600" role="img" aria-label="Map of the Destiny 2 solar system"></svg>
+        <div class="cosmos-list" id="cosmosList" role="tablist" aria-label="Destinations"></div>
+      </div>
+      <article class="cosmos-panel" id="cosmosPanel" aria-live="polite"></article>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
 <section id="lens" data-slide>
   <div class="wrap reveal">
-    <p class="eyebrow">02 · <span lang="en">A lens to see with</span><span lang="zh">一副观看的镜片</span></p>
-    <h2><span lang="en">Molly Bang's <i>Picture This</i></span><span lang="zh">Molly Bang《Picture This》</span></h2>
+    <p class="eyebrow">03 · <span lang="en">Ways of seeing</span><span lang="zh">看画的方法</span></p>
+    <h2><span lang="en">A toolbox for design intuition</span><span lang="zh">设计直觉工具箱</span></h2>
     <div class="narrow">
-      <p>
-        <span lang="en">Molly Bang's <i>Picture This: How Pictures Work</i> (1991) explains composition using nothing but cut paper: a red triangle, black rectangles, a white page. From those, she builds Little Red Riding Hood and pulls out a small set of principles about how simple shapes make us feel. They are a good toolkit for reading Destiny, because Bungie's best images also work when reduced to a few flat shapes. Try them below.</span>
-        <span lang="zh">Molly Bang 的《Picture This: How Pictures Work》（1991）只用剪纸来讲构图：一个红色三角形、几个黑色矩形、一张白纸。她用这些拼出了"小红帽"的故事，并总结出一组关于"简单形状如何让我们产生感受"的原则。这是阅读《命运》的好工具，因为 Bungie 最好的画面即使简化成几个平面形状也依然成立。下面可以亲手试试。</span>
-      </p>
+      <p><span lang="en">You do not need a theory to read a picture. Artists use a few simple tricks to see past the detail: squint until only the big shapes remain, look at the picture in grey, flip it in a mirror, compare two versions side by side. Try them on real Destiny art. Each tool trains a different part of the eye.</span><span lang="zh">读一幅画并不需要理论。画家们用几个简单的小技巧来越过细节看画：眯起眼睛直到只剩大形状，把画变成灰色来看，在镜子里翻转它，把两个版本并排比较。在真实的《命运》美术上试试这些方法，每一个工具训练的是眼睛的不同部分。</span></p>
+    </div>
+    <div class="tool-tabs" role="tablist" aria-label="Tools">
+      <button type="button" role="tab" aria-selected="true" data-tool="lab"><span lang="en">Seeing lab</span><span lang="zh">观看实验室</span></button>
+      <button type="button" role="tab" aria-selected="false" data-tool="cmp"><span lang="en">Before / after</span><span lang="zh">前后对比</span></button>
+      <button type="button" role="tab" aria-selected="false" data-tool="pal"><span lang="en">Ten years of colour</span><span lang="zh">十年的颜色</span></button>
+      <button type="button" role="tab" aria-selected="false" data-tool="shape"><span lang="en">Shape sandbox</span><span lang="zh">形状沙盒</span></button>
     </div>
 
+    <div class="tool" data-pane="lab">
+      <div class="lab-picks" id="labPicks"></div>
+      <div class="lab">
+        <div class="lab-stage" id="labStage"><img id="labImg" alt=""><div class="lab-grid" aria-hidden="true"></div></div>
+        <div class="lab-side">
+          <div class="lab-modes" id="labModes" role="radiogroup" aria-label="Ways of looking"></div>
+          <label class="lab-range" id="labRangeWrap"><span id="labRangeLbl"></span><input type="range" id="labRange" min="0" max="100" value="60"></label>
+          <div class="lab-read" id="labRead"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tool" data-pane="cmp" hidden>
+      <div class="cmp-picks" id="cmpPicks"></div>
+      <div class="cmp" id="cmp">
+        <img class="cmp-a" id="cmpA" alt="" draggable="false">
+        <div class="cmp-b" id="cmpBWrap"><img id="cmpB" alt="" draggable="false"></div>
+        <div class="cmp-handle" id="cmpHandle" aria-hidden="true"><span>⟷</span></div>
+        <input type="range" class="cmp-range" id="cmpRange" min="0" max="100" value="50" aria-label="Compare">
+      </div>
+      <p class="cmp-note" id="cmpNote"></p>
+    </div>
+
+    <div class="tool" data-pane="pal" hidden>
+      <p class="tool-intro"><span lang="en">Each expansion has a palette of four or five colours. Read down the list and you can watch the series grow up: the rusty reds of the Red War, the purple of Forsaken, the icy blues of Beyond Light, the neon of Lightfall, the pale whites of The Final Shape, the warm desert of the Fate Saga. Click a row to open that chapter in the gallery.</span><span lang="zh">每部资料片都有一个由四五种颜色组成的调色盘。从上往下读，你能看着这个系列长大：猩红战争的锈红、遗落之族的紫、凌光之刻的冰蓝、光陨之秋的霓虹、终焉之形的苍白，以及命运传奇温暖的沙漠色。点击一行即可在作品集里打开那一章。</span></p>
+      <div class="pal-time" id="palTime"></div>
+    </div>
+
+    <div class="tool" data-pane="shape" hidden>
+      <p class="tool-intro"><span lang="en">Strip a picture down to one red shape on a plain ground and change one thing at a time. You will feel the difference before you can explain it: that feeling is the intuition the artists are using.</span><span lang="zh">把一幅画简化成素色背景上的一个红色形状，然后一次只改变一样东西。你会在能解释之前先感觉到差别：这种感觉，正是美术师们在使用的直觉。</span></p>
     <div class="bang">
       <div class="bang-stage" aria-live="polite">
         <svg id="bangSvg" viewBox="0 0 400 300" role="img" aria-label="Composition playground"></svg>
@@ -148,8 +203,9 @@
         <div class="bang-read" id="bangRead"></div>
       </div>
     </div>
-
-    <div class="principles" id="principles"></div>
+      <h3 class="sub-h"><span lang="en">Ten intuitions about shape</span><span lang="zh">关于形状的十条直觉</span></h3>
+      <div class="principles" id="principles"></div>
+    </div>
   </div>
 </section>
 
@@ -158,7 +214,7 @@
 <!-- ============ GALLERY ============ -->
 <section id="gallery" data-slide>
   <div class="wrap reveal">
-    <p class="eyebrow">03 · <span lang="en">The real concept art, 2017–2025</span><span lang="zh">真实的概念美术，2017–2025</span></p>
+    <p class="eyebrow">04 · <span lang="en">The real concept art, 2017–2025</span><span lang="zh">真实的概念美术，2017–2025</span></p>
     <h2><span lang="en">Reading the art, chapter by chapter</span><span lang="zh">一章一章地读画</span></h2>
     <div class="narrow">
       <p><span lang="en">208 pieces across every expansion, season and episode, plus a chapter on the wider universe, by Bungie's artists (concept, world, lighting, character, vista and marketing art), chosen from their public ArtStation portfolios and ArtStation's official Bungie art blasts. Each card gives two readings: <b>how it is designed</b> (shape, value, colour, composition) and <b>how it echoes the story</b>. Scroll the two rows sideways; click any image to see it large; use ← → inside the viewer. Each chapter also has its own soundtrack.</span><span lang="zh">共 208 张作品，覆盖全部资料片、赛季与篇章，另有一章“宇宙设定”，出自 Bungie 的概念、世界、灯光、角色、远景与市场美术师，选自他们公开的 ArtStation 作品集和 ArtStation 官方的 Bungie 作品专题。每张卡片给出两层解读：<b>设计手法</b>（形状、明暗、色彩、构图）和<b>与故事的呼应</b>。左右滑动两排作品浏览；点击任意图片可放大，在大图里用 ← → 翻页。每一章还配有对应的原声。</span></p>
@@ -180,7 +236,7 @@
 <!-- ============ 03 ORGANIC VS GEOMETRIC ============ -->
 <section id="shape" data-slide>
   <div class="wrap reveal">
-    <p class="eyebrow">04 · <span lang="en">The central contrast</span><span lang="zh">核心对比</span></p>
+    <p class="eyebrow">05 · <span lang="en">The central contrast</span><span lang="zh">核心对比</span></p>
     <h2><span lang="en">The living and the final</span><span lang="zh">生长之物与终焉之形</span></h2>
     <div class="narrow">
       <p>
@@ -206,12 +262,12 @@
         <div class="side" data-side="1">
           <p class="tag" style="color:#c9b8ff"><span lang="en">The border · Pale Heart</span><span lang="zh">交界 · 苍白之心</span></p>
           <h3><span lang="en">Life meeting an edge</span><span lang="zh">生命撞上一条边</span></h3>
-          <p><span lang="en">This is the moment the eye loves and fears: soft, grown forms meeting a perfectly flat, perfectly black plane. Inside the Traveler, in the Pale Heart, memory-landscapes and Darkness monoliths coexist. Bang's rule applies: contrast is what lets us see. The clean edge only feels impossible because something alive sits next to it.</span><span lang="zh">这正是让眼睛既着迷又害怕的瞬间：柔软的、生长出来的形态，撞上一块绝对平整、绝对漆黑的平面。在旅行者内部的苍白之心里，记忆中的风景与黑暗巨石并存。Bang 的原则在这里成立：对比让我们看见。那条干净的边之所以显得"不可能"，正是因为它旁边有活着的东西。</span></p>
+          <p><span lang="en">This is the moment the eye loves and fears: soft, grown forms meeting a perfectly flat, perfectly black plane. Inside the Traveler, in the Pale Heart, memory-landscapes and Darkness monoliths coexist. The intuition is simple: contrast is what lets us see. The clean edge only feels impossible because something alive sits next to it.</span><span lang="zh">这正是让眼睛既着迷又害怕的瞬间：柔软的、生长出来的形态，撞上一块绝对平整、绝对漆黑的平面。在旅行者内部的苍白之心里，记忆中的风景与黑暗巨石并存。这里的直觉很简单：对比让我们看见。那条干净的边之所以显得"不可能"，正是因为它旁边有活着的东西。</span></p>
         </div>
         <div class="side" data-side="2">
           <p class="tag" style="color:#8f86ff"><span lang="en">Darkness · Winnower · the Witness</span><span lang="zh">黑暗 · 扬场工 · 见证者</span></p>
           <h3><span lang="en">Symmetric, cold, complete</span><span lang="zh">对称、冰冷、已完成</span></h3>
-          <p><span lang="en">The Pyramid ships are monolithic, matte, almost windowless; the Witness is a silhouette with a void cut out of it. Perfection here reads as death, because a shape that can never change has stopped living. Pointed, vertical, dark: in Bang's terms, every choice is tuned to feel threatening, heavy and absolute.</span><span lang="zh">金字塔舰船是整块的、哑光的、几乎没有窗口；见证者是一个被挖空的剪影。在这里，完美被读作死亡，因为一个永远不能再改变的形状已经停止了生命。尖、竖直、暗：用 Bang 的话说，每个选择都被调到让人感到威胁、沉重而绝对。</span></p>
+          <p><span lang="en">The Pyramid ships are monolithic, matte, almost windowless; the Witness is a silhouette with a void cut out of it. Perfection here reads as death, because a shape that can never change has stopped living. Pointed, vertical, dark: read as pure shape, every choice is tuned to feel threatening, heavy and absolute.</span><span lang="zh">金字塔舰船是整块的、哑光的、几乎没有窗口；见证者是一个被挖空的剪影。在这里，完美被读作死亡，因为一个永远不能再改变的形状已经停止了生命。尖、竖直、暗：单看形状，每个选择都被调到让人感到威胁、沉重而绝对。</span></p>
         </div>
       </div>
     </div>
@@ -226,7 +282,7 @@
 <!-- ============ 04 CONTEXT ============ -->
 <section id="context" data-slide>
   <div class="wrap reveal">
-    <p class="eyebrow">05 · <span lang="en">Meaning lives in relationships</span><span lang="zh">意义存在于关系之中</span></p>
+    <p class="eyebrow">06 · <span lang="en">Meaning lives in relationships</span><span lang="zh">意义存在于关系之中</span></p>
     <h2><span lang="en">Same shape, three stories</span><span lang="zh">同一个形状，三种故事</span></h2>
     <div class="narrow">
       <p><span lang="en">Here is the cottage-and-wilderness idea, tested. One pale sphere, unchanged. Only its surroundings move. Destiny uses exactly this trick with the Traveler: the same object reads as protector, prisoner or patient depending on what is around it.</span><span lang="zh">来验证一下"荒野中的小屋"这个想法。一个苍白的球体，完全不变，只改变它周围的环境。《命运》对旅行者用的正是这个手法：同一个物体，因为周围的东西不同，可以被读成守护者、囚徒，或是病人。</span></p>
@@ -251,13 +307,13 @@
 <!-- ============ 05 BEYOND LIGHT LABS ============ -->
 <section id="labs" data-slide>
   <div class="wrap reveal">
-    <p class="eyebrow">06 · <span lang="en">Beyond Light</span><span lang="zh">凌光之刻</span></p>
+    <p class="eyebrow">07 · <span lang="en">Beyond Light</span><span lang="zh">凌光之刻</span></p>
     <h2><span lang="en">The cold pleasure of an empty lab</span><span lang="zh">空旷实验室的冷感愉悦</span></h2>
     <div class="lab-grid">
       <div class="lab-art"><div class="evidence one" data-ids="BL8"></div></div>
       <div>
         <p><span lang="en">Beyond Light (2020) takes Guardians to <strong>Europa</strong>, Jupiter's ice moon, and into the abandoned research facilities of <strong>Clovis Bray</strong>, the Golden Age corporation that invented the Exos by copying human minds into machine bodies. Outside: storms, blue ice, broken Fallen camps. Inside: long white corridors, recessed lighting, brushed steel, very few objects.</span><span lang="zh">《凌光之刻》（2020）把守护者带到木星的冰卫星<strong>木卫二</strong>，进入黄金时代企业<strong>克洛维斯·布瑞（Clovis Bray）</strong>废弃的研究设施。正是这家公司把人类意识复制进机械身体，造出了 Exo。外面是暴风雪、蓝冰和破败的堕落者营地；里面是长长的白色走廊、嵌入式灯光、拉丝金属，以及极少的物件。</span></p>
-        <p><span lang="en">Why does emptiness feel so good, and so ominous? Read it with Bang: the light ground feels safe; the long horizontals feel calm; the center is empty, so your eye searches. And then context does the rest. You know what was done in these rooms. The sterility starts to read as moral sterility: a place so clean that nothing human could have lived in it.</span><span lang="zh">为什么空旷会让人既舒服又不安？用 Bang 的原则来读：浅色背景让人感到安全；长长的水平线让人平静；画面中心是空的，于是眼睛开始搜寻。然后语境完成剩下的部分：你知道这些房间里做过什么。洁净开始被读作道德上的"无菌"：一个干净到不可能有人性生活过的地方。</span></p>
+        <p><span lang="en">Why does emptiness feel so good, and so ominous? Read it as pure shape: the light ground feels safe; the long horizontals feel calm; the center is empty, so your eye searches. And then context does the rest. You know what was done in these rooms. The sterility starts to read as moral sterility: a place so clean that nothing human could have lived in it.</span><span lang="zh">为什么空旷会让人既舒服又不安？单看形状来读：浅色背景让人感到安全；长长的水平线让人平静；画面中心是空的，于是眼睛开始搜寻。然后语境完成剩下的部分：你知道这些房间里做过什么。洁净开始被读作道德上的"无菌"：一个干净到不可能有人性生活过的地方。</span></p>
         <p><span lang="en">Beyond Light is also where Guardians first wield the Darkness, as <strong>Stasis</strong>: an ice-blue, crystalline power. Crystals are geometry that grows. Fittingly, it is the first hint that the Darkness is about order, about stopping things in place.</span><span lang="zh">《凌光之刻》也是守护者第一次使用黑暗之力，也就是<strong>冰影（Stasis）</strong>：一种冰蓝色、结晶状的力量。晶体是"会生长的几何"。这恰好是第一个暗示：黑暗关乎秩序，关乎让一切停止在原地。</span></p>
         <div class="evidence small" data-ids="BL2,BL6,BL7"></div>
         <p class="aside"><span lang="en">A note from product design: this is the same lesson industrial designers use on medical and lab equipment. White, rounded casings and wide margins signal "safe and controlled." Destiny keeps the visual language of safety and removes the safety itself.</span><span lang="zh">从产品设计的角度补充一点：这和工业设计师在医疗、实验设备上用的是同一套语言。白色、圆角外壳、留白，传达"安全、受控"。《命运》保留了安全的视觉语言，却抽走了安全本身。</span></p>
@@ -271,7 +327,7 @@
 <!-- ============ 06 PILLARS ============ -->
 <section id="pillars" data-slide>
   <div class="wrap reveal">
-    <p class="eyebrow">07 · <span lang="en">How Bungie describes its own art</span><span lang="zh">Bungie 如何描述自己的美术</span></p>
+    <p class="eyebrow">08 · <span lang="en">How Bungie describes its own art</span><span lang="zh">Bungie 如何描述自己的美术</span></p>
     <h2><span lang="en">Mythic science fiction</span><span lang="zh">神话科幻</span></h2>
     <div class="narrow">
       <p><span lang="en">At GDC 2013, before the first Destiny shipped, writer Joe Staten and art director Christopher Barrett described the project as <strong>"mythic science fiction"</strong>: ancient, fantasy-style history fused with space opera.<span class="cite"><a href="#src-1">[1]</a></span> Almost everything visual in Destiny 2 still follows the principles from that talk.</span><span lang="zh">在 2013 年的 GDC 上，初代《命运》发售之前，编剧 Joe Staten 与美术总监 Christopher Barrett 把这个项目描述为<strong>"神话科幻"</strong>：古老的、奇幻式的历史与太空歌剧融为一体。<span class="cite"><a href="#src-1">[1]</a></span>《命运2》几乎所有的视觉表达，仍然遵循那次演讲里的原则。</span></p>
@@ -331,7 +387,7 @@
 <!-- ============ 08 FACTIONS ============ -->
 <section id="factions" data-slide>
   <div class="wrap reveal">
-    <p class="eyebrow">08 · <span lang="en">Shape language</span><span lang="zh">形状语言</span></p>
+    <p class="eyebrow">09 · <span lang="en">Shape language</span><span lang="zh">形状语言</span></p>
     <h2><span lang="en">Every faction is a geometry</span><span lang="zh">每个种族都是一种几何</span></h2>
     <div class="narrow">
       <p><span lang="en">Destiny's enemies are designed so that you could identify each one from a silhouette in a snowstorm. The glyphs below are original abstractions, not game art: they show the underlying shape idea of each faction.</span><span lang="zh">《命运》的敌人设计到你在暴风雪里只看剪影也能认出是谁。下面的图形是原创的抽象图示，并非游戏美术：它们表达的是每个种族背后的形状理念。</span></p>
@@ -348,10 +404,10 @@
 <!-- ============ 09 PARACAUSAL PALETTE ============ -->
 <section id="elements" data-slide>
   <div class="wrap reveal">
-    <p class="eyebrow">09 · <span lang="en">Color as metaphysics</span><span lang="zh">作为形而上学的颜色</span></p>
+    <p class="eyebrow">10 · <span lang="en">Color as metaphysics</span><span lang="zh">作为形而上学的颜色</span></p>
     <h2><span lang="en">The paracausal palette</span><span lang="zh">超因果的调色盘</span></h2>
     <div class="narrow">
-      <p><span lang="en">Guardian powers are color-coded, and each color is also a philosophy. Bang notes that we group things by color far more strongly than by shape; Destiny leans on that, so a single hue tells you what a power does and what it means. Select one.</span><span lang="zh">守护者的能力以颜色区分，而每种颜色也代表一种哲学。Bang 指出，我们按颜色归类事物的倾向远强于按形状；《命运》正是利用了这一点：一个色相就能告诉你某种能力的作用与含义。点选一个看看。</span></p>
+      <p><span lang="en">Guardian powers are color-coded, and each color is also a philosophy. We group things by color far more strongly than by shape; Destiny leans on that, so a single hue tells you what a power does and what it means. Select one.</span><span lang="zh">守护者的能力以颜色区分，而每种颜色也代表一种哲学。我们按颜色归类事物的倾向远强于按形状；《命运》正是利用了这一点：一个色相就能告诉你某种能力的作用与含义。点选一个看看。</span></p>
     </div>
     <div class="elements" id="elGrid"></div>
     <div class="el-detail" id="elDetail"></div>
@@ -364,7 +420,7 @@
 <!-- ============ ATLAS ============ -->
 <section id="atlas" data-slide>
   <div class="wrap reveal">
-    <p class="eyebrow">10 · <span lang="en">The architecture of civilisations</span><span lang="zh">文明的建筑</span></p>
+    <p class="eyebrow">11 · <span lang="en">The architecture of civilisations</span><span lang="zh">文明的建筑</span></p>
     <h2><span lang="en">Every people builds its own shape</span><span lang="zh">每个民族都在建造自己的形状</span></h2>
     <div class="narrow">
       <p><span lang="en">Factions are not only enemies. Each civilisation in Destiny has its own way of building, and you can read its history from its walls: what it values, what it lost, what it fears. Pick a civilisation to see its shape, material and light, and the concept art that defines it.</span><span lang="zh">种族不只是敌人。《命运》里的每个文明都有自己的建造方式，你可以从它的墙壁读出它的历史：它珍视什么、失去了什么、害怕什么。选择一个文明，看看它的形状、材质与光，以及定义它的概念美术。</span></p>
@@ -381,10 +437,10 @@
 <!-- ============ GUARDIANS ============ -->
 <section id="guardians" data-slide>
   <div class="wrap reveal">
-    <p class="eyebrow">11 · <span lang="en">The player as a design problem</span><span lang="zh">作为设计问题的玩家</span></p>
+    <p class="eyebrow">12 · <span lang="en">The player as a design problem</span><span lang="zh">作为设计问题的玩家</span></p>
     <h2><span lang="en">Three silhouettes, one Light</span><span lang="zh">三种剪影，同一束光</span></h2>
     <div class="narrow">
-      <p><span lang="en">The Guardian is the one character you see more than any other, usually from behind and often in a crowd of other players. So the three classes are designed first as silhouettes, and they map neatly onto Bang's basic shapes.</span><span lang="zh">守护者是你看得最多的角色，通常是从背后看，而且经常混在一群其他玩家中间。所以三个职业首先被设计成剪影，而它们恰好对应 Bang 的三种基本形状。</span></p>
+      <p><span lang="en">The Guardian is the one character you see more than any other, usually from behind and often in a crowd of other players. So the three classes are designed first as silhouettes, and they map neatly onto three basic shapes.</span><span lang="zh">守护者是你看得最多的角色，通常是从背后看，而且经常混在一群其他玩家中间。所以三个职业首先被设计成剪影，而它们恰好对应三种基本形状。</span></p>
     </div>
     <div class="classes">
       <div class="cls" style="--c:#e08a4a">
@@ -424,7 +480,7 @@
 <!-- ============ ARSENAL ============ -->
 <section id="arsenal" data-slide>
   <div class="wrap reveal">
-    <p class="eyebrow">12 · <span lang="en">Weapon design appreciation</span><span lang="zh">武器设计鉴赏</span></p>
+    <p class="eyebrow">13 · <span lang="en">Weapon design appreciation</span><span lang="zh">武器设计鉴赏</span></p>
     <h2><span lang="en">Every gun tells a story</span><span lang="zh">每一把枪都在讲故事</span></h2>
     <div class="narrow">
       <p class="lead"><span lang="en">In Destiny the weapon is the object you look at the most, held in the lower third of the screen for hundreds of hours. So Bungie treats guns as storytelling objects: each one has to read instantly as its weapon type, belong to a maker or a culture, and carry a piece of lore.</span><span lang="zh">在《命运》里，武器是你看得最多的物件：几百个小时里，它一直握在屏幕的下三分之一。所以 Bungie 把枪当作讲故事的物件：每一把都必须一眼就能认出是什么类型，属于某个制造商或某种文化，并承载一段世界观。</span></p>
@@ -457,9 +513,28 @@
 
 <hr class="rule">
 
+<!-- ============ CAST ============ -->
+<section id="cast" data-slide>
+  <div class="wrap reveal">
+    <p class="eyebrow">14 · <span lang="en">Who is who</span><span lang="zh">人物图鉴</span></p>
+    <h2><span lang="en">The cast, read by silhouette</span><span lang="zh">从剪影读人物</span></h2>
+    <div class="narrow">
+      <p><span lang="en">Destiny's characters are designed to be recognised at a distance and in a split second. Pick a side, then flip a card to see how the shape alone already tells you who the character is.</span><span lang="zh">《命运》的角色被设计成能在远处、在一瞬间被认出来。选择一个阵营，然后翻开卡片，看看仅凭形状如何就已经告诉你这个角色是谁。</span></p>
+    </div>
+    <div class="cast-tabs" id="castTabs" role="tablist" aria-label="Sides"></div>
+    <div class="gal-scroller cast-scroller">
+      <button type="button" class="gs-btn gs-prev" data-gs="-1" aria-label="Scroll left">←</button>
+      <div class="cast-grid" id="castGrid" tabindex="0" aria-label="Characters"></div>
+      <button type="button" class="gs-btn gs-next" data-gs="1" aria-label="Scroll right">→</button>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
 <section id="lore" data-slide>
   <div class="wrap reveal">
-    <p class="eyebrow">13 · <span lang="en">The saga, told through its art</span><span lang="zh">用美术讲述的传奇</span></p>
+    <p class="eyebrow">15 · <span lang="en">The saga, told through its art</span><span lang="zh">用美术讲述的传奇</span></p>
     <h2><span lang="en">From the Gardener to the Fate Saga</span><span lang="zh">从园丁到命运传奇</span></h2>
     <div class="narrow">
       <p><span lang="en">Destiny's story is long and scattered across lore books, raids and seasons. Here it is in sixteen acts. Each act tells the story, then shows how the art tells the same thing, with the concept art and the weapons that belong to that moment. Click any picture or weapon to look closer.</span><span lang="zh">《命运》的故事很长，散落在传说书、突袭和赛季里。这里把它分成十六幕。每一幕先讲故事，再讲美术如何讲述同一件事，并配上属于那个时刻的概念美术与武器。点击任意图片或武器可以细看。</span></p>
@@ -475,10 +550,10 @@
 <!-- ============ 11 DISCUSS ============ -->
 <section id="talk" data-slide>
   <div class="wrap reveal narrow">
-    <p class="eyebrow">14 · <span lang="en">Open questions</span><span lang="zh">留给观者的问题</span></p>
+    <p class="eyebrow">16 · <span lang="en">Open questions</span><span lang="zh">留给观者的问题</span></p>
     <h2><span lang="en">Questions to keep looking with</span><span lang="zh">带着这些问题继续看</span></h2>
     <div class="questions">
-      <div class="q"><p><span lang="en">Bang's principles describe single pictures. In a game the player moves the frame. Which of her principles survive when the viewer controls the camera, and which break?</span><span lang="zh">Bang 的原则针对的是单张图画。而在游戏里，是玩家在移动画框。当观者控制镜头时，哪些原则仍然成立，哪些会失效？</span></p></div>
+      <div class="q"><p><span lang="en">Rules of composition are usually learned from single pictures. In a game the player moves the frame. Which of her principles survive when the viewer controls the camera, and which break?</span><span lang="zh">构图的规律通常是从单张图画里学来的。而在游戏里，是玩家在移动画框。当观者控制镜头时，哪些原则仍然成立，哪些会失效？</span></p></div>
       <div class="q"><p><span lang="en">The Witness is the most abstract villain in the series: a silhouette with a hole cut in it. Is abstraction more frightening than a detailed monster? Why?</span><span lang="zh">见证者是整个系列最抽象的反派：一个被挖了洞的剪影。抽象是否比细节丰富的怪物更可怕？为什么？</span></p></div>
       <div class="q"><p><span lang="en">The Pale Heart rebuilds familiar places from earlier games as memories. How does an illustrator make a place read as "remembered" rather than "real"?</span><span lang="zh">苍白之心把早期游戏里熟悉的地点作为"记忆"重建。插画家如何让一个地方读起来像"被记住的"而不是"真实的"？</span></p></div>
       <div class="q"><p><span lang="en">Neomuna (Lightfall) was criticized by many players for feeling off-tone, too bright and clean for Destiny. Is that a failure of design or of context?</span><span lang="zh">《光陨之秋》的内欧姆那被许多玩家批评"调性不对"，对《命运》来说太亮、太干净。这是设计的失败，还是语境的失败？</span></p></div>
@@ -542,12 +617,13 @@
   <div class="pl-frame" id="plFrame"></div>
 </div>
 
-<script src="data.js?v=4"></script>
-<script src="art.js?v=4"></script>
-<script src="art2.js?v=4"></script>
-<script src="universe.js?v=4"></script>
-<script src="arms.js?v=4"></script>
-<script src="saga.js?v=4"></script>
-<script src="app.js?v=4"></script>
+<script src="data.js?v=5"></script>
+<script src="art.js?v=5"></script>
+<script src="art2.js?v=5"></script>
+<script src="universe.js?v=5"></script>
+<script src="arms.js?v=5"></script>
+<script src="saga.js?v=5"></script>
+<script src="cosmos.js?v=5"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

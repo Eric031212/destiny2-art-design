@@ -44,8 +44,8 @@ D.bang = {
 
 /* ---------- Context demo ---------- */
 D.ctx = {
-  city: { en: ["Protector", "Low, warm city lights under a pale sphere set high. The sphere is above, round and lit: Bang's recipe for safety. Lore: the Traveler hovers over the Last City, humanity's last refuge, and its presence alone means home."],
-          zh: ["守护者", "低矮温暖的城市灯光，上方高悬着苍白的球体。高、圆、明亮：这正是 Bang 的“安全感”配方。设定上，旅行者悬浮在人类最后的避难所“最后的城市”之上，它的存在本身就意味着家。"] },
+  city: { en: ["Protector", "Low, warm city lights under a pale sphere set high. The sphere is above, round and lit: the classic recipe for safety. Lore: the Traveler hovers over the Last City, humanity's last refuge, and its presence alone means home."],
+          zh: ["守护者", "低矮温暖的城市灯光，上方高悬着苍白的球体。高、圆、明亮：这正是经典的“安全感”配方。设定上，旅行者悬浮在人类最后的避难所“最后的城市”之上，它的存在本身就意味着家。"] },
   cage: { en: ["Prisoner", "The same sphere, now inside sharp red diagonals and claws. Nothing about the sphere changed; its meaning flipped from protector to victim. This is Destiny 2's opening: Ghaul's Red Legion clamps a cage onto the Traveler and cuts the Guardians off from the Light."],
           zh: ["囚徒", "同一个球体，被尖锐的红色斜线与爪形包围。球体本身没有任何变化，它的意义却从守护者翻转成了受害者。这就是《命运2》的开场：盖欧的红色军团把囚笼扣在旅行者身上，切断了守护者与光的联系。"] },
   void: { en: ["Patient", "Now it hangs small and low against huge, black, pointed shapes. Smaller, lower, darker. The sphere reads as fragile, almost ill. This is the late saga: the Darkness's fleet arrives, the Witness reaches the Traveler, and the story moves inside it, to the Pale Heart."],
@@ -101,8 +101,8 @@ D.fac = [
     en: { name: "Fallen · Eliksni", tag: "Scavenger · cloth & scrap", shape: "Four arms, hunched silhouettes, cloaks and banners. Tech assembled from salvage.", feel: "A dispossessed people. Their look says 'once great, now surviving': tattered cloth over machined parts.", arc: "Across the saga they move from enemies to neighbors. Mithrax and his House of Light settle in the Last City." },
     zh: { name: "堕落者 · 埃利克斯尼", tag: "拾荒者 · 布料与废料", shape: "四条手臂、弓着的剪影、斗篷与旗帜；用捡来的零件拼装的科技。", feel: "一个失去家园的民族。他们的造型在说“曾经伟大，如今求生”：破烂的布料覆盖在机械部件上。", arc: "在整个传奇中，他们从敌人变成邻居：米斯拉克斯和他的“光之家族”在最后的城市定居。" } },
   { id: "hive", c: "#9bd36a", sw: ["#0e100b", "#3c4a2a", "#9bd36a", "#e3dcc8"],
-    en: { name: "Hive", tag: "Gothic · bone & spikes", shape: "Ribs, needles, chitin, cathedral spires. Vertical and pointed.", feel: "Bang's fear recipe: vertical, pointed, dark, with sickly green light. Their architecture looks grown from bone, like a cathedral made by insects.", arc: "Their gods, Oryx, Savathûn and Xivu Arath, follow the Sword Logic: you only deserve to exist if you can kill. A theology turned into architecture." },
-    zh: { name: "邪魔", tag: "哥特 · 骨与刺", shape: "肋骨、针刺、甲壳、教堂尖塔。竖直而尖锐。", feel: "Bang 的恐惧配方：竖直、尖锐、黑暗，配上病态的绿光。他们的建筑仿佛由骨头长成，像是昆虫建造的大教堂。", arc: "他们的神，欧里克斯、萨瓦图恩与希芙·阿拉斯，奉行“剑之逻辑”：只有能杀戮的才配存在。一种被做成建筑的神学。" } },
+    en: { name: "Hive", tag: "Gothic · bone & spikes", shape: "Ribs, needles, chitin, cathedral spires. Vertical and pointed.", feel: "The classic fear recipe: vertical, pointed, dark, with sickly green light. Their architecture looks grown from bone, like a cathedral made by insects.", arc: "Their gods, Oryx, Savathûn and Xivu Arath, follow the Sword Logic: you only deserve to exist if you can kill. A theology turned into architecture." },
+    zh: { name: "邪魔", tag: "哥特 · 骨与刺", shape: "肋骨、针刺、甲壳、教堂尖塔。竖直而尖锐。", feel: "经典的恐惧配方：竖直、尖锐、黑暗，配上病态的绿光。他们的建筑仿佛由骨头长成，像是昆虫建造的大教堂。", arc: "他们的神，欧里克斯、萨瓦图恩与希芙·阿拉斯，奉行“剑之逻辑”：只有能杀戮的才配存在。一种被做成建筑的神学。" } },
   { id: "vex", c: "#e8c77a", sw: ["#14110a", "#5e5029", "#e8c77a", "#f6f2e4"],
     en: { name: "Vex", tag: "Brass · milk · time", shape: "Brass bodies, a single glowing eye, pale fluid inside. Built from repeated modules.", feel: "Machines that look ancient. Their geometry is classical, almost Greek, which makes a time-traveling machine collective feel like a religion.", arc: "They try to convert reality itself into Vex. Nessus and Mercury are planets being slowly turned into Vex machinery." },
     zh: { name: "Vex", tag: "黄铜 · 乳白液 · 时间", shape: "黄铜躯体、一只发光的眼、体内流动的乳白液体，由重复的模块组成。", feel: "看起来很古老的机器。它们的几何是古典的，近乎希腊式，让这个能穿越时间的机械集体显得像一种宗教。", arc: "它们试图把现实本身转化为Vex。涅索斯与水星就是正被慢慢改造成Vex机械的星球。" } },
@@ -160,8 +160,8 @@ D.tl = [
     en: { when: "The Dark Age", what: "The first Risen", text: "Ghosts, small machines of the Traveler, raise the dead as Lightbearers. Some become warlords; the Iron Lords choose to protect people instead.", art: "Guardian gear draws on this era: knightly, mismatched, handmade, worn." },
     zh: { when: "黑暗时代", what: "最初的复生者", text: "旅行者的小型机械“机灵”把死者复活为光能使用者。有的人成了军阀；铁卫选择保护人民。", art: "守护者的装备设计源于这个时代：骑士般的、拼凑的、手工的、磨损的。" } },
   { c: "#f4efe2",
-    en: { when: "The City Age", what: "The Last City", text: "Humanity's survivors build the Last City under the Traveler, guarded by the Vanguard: Commander Zavala, Ikora Rey and Cayde-6. Destiny 1 (2014) and its expansions take place here.", art: "The city is low and horizontal, the Traveler high and round: Bang's composition of safety." },
-    zh: { when: "城市时代", what: "最后的城市", text: "幸存的人类在旅行者之下建起最后的城市，由先锋守卫：指挥官扎瓦拉、艾科拉·雷和凯德6号。初代《命运》（2014）及其资料片都发生在这里。", art: "城市低矮而水平，旅行者高悬而圆润：这是 Bang 的“安全感”构图。" } },
+    en: { when: "The City Age", what: "The Last City", text: "Humanity's survivors build the Last City under the Traveler, guarded by the Vanguard: Commander Zavala, Ikora Rey and Cayde-6. Destiny 1 (2014) and its expansions take place here.", art: "The city is low and horizontal, the Traveler high and round: the classic composition of safety." },
+    zh: { when: "城市时代", what: "最后的城市", text: "幸存的人类在旅行者之下建起最后的城市，由先锋守卫：指挥官扎瓦拉、艾科拉·雷和凯德6号。初代《命运》（2014）及其资料片都发生在这里。", art: "城市低矮而水平，旅行者高悬而圆润：这是经典的“安全感”构图。" } },
   { c: "#8e2a1c",
     en: { when: "2017 →", what: "Destiny 2", text: "The Red War, Forsaken, Shadowkeep, Beyond Light, The Witch Queen, Lightfall. The Darkness returns, Guardians learn to wield it, and the Witness takes shape as the enemy.", art: "See the Expansions section above for each chapter's visual thesis." },
     zh: { when: "2017 →", what: "命运2", text: "猩红战争、遗落之族、暗影要塞、凌光之刻、邪姬魅影、光陨之秋。黑暗归来，守护者学会驾驭它，而见证者逐渐成形为真正的敌人。", art: "每一章的视觉命题，见上方“全部资料片”部分。" } },

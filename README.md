@@ -15,3 +15,8 @@ An interactive, bilingual (English / 中文) study of the art direction, visual 
 - Keyboard: `←` `→` move between sections (inside the Gallery they step through expansions; in the image viewer they step through images), `Esc` closes the viewer, `L` toggles language.
 
 Destiny and Destiny 2 are trademarks of Bungie, Inc. Artwork © Bungie, Inc. and the credited artists, shown for non-commercial study and commentary.
+
+## v5
+- **Universe map** (`cosmos.js`): an interactive solar-system map of every destination plus the realms outside space (Pale Heart, Black Garden, Throne World, Eternity), each with story, a "how to look" note and art.
+- **Design intuition toolbox**: a seeing lab (squint, values, black & white, colour masses, mirror, thirds), a before/after compare slider, ten years of colour, and the shape sandbox.
+- **Cast**: flip cards for characters of the Light, the Darkness and those in between.
