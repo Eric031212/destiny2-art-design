@@ -778,16 +778,91 @@
     renderers.push(draw);
   })();
 
+  /* ================= raids ================= */
+  (function raids() {
+    var rail = $("#rdRail"), panel = $("#rdPanel"), filt = $("#rdFilter"); if (!rail || !window.RAIDS) return;
+    var cur = "lw", enc = 0, fac = "all";
+    var FAC = {}, TAG = {};
+    RAID_FACTIONS.forEach(function (f) { FAC[f.id] = f; });
+    RAID_TAGS.forEach(function (t) { TAG[t.id] = t; });
+    var upd = scroller($(".rd-scroller"), rail);
+    function byId(id) { return RAIDS.filter(function (r) { return r.id === id; })[0]; }
+    function other(o) { return lang === "zh" ? o.en : o.zh; }
+    function chips(tags) { return tags.map(function (t) { return '<span class="rd-tag" style="--c:' + TAG[t].c + '">' + esc(TAG[t].n[lang]) + "</span>"; }).join(""); }
+    function drawPanel() {
+      var r = byId(cur), e = r.enc[enc], f = FAC[r.fac];
+      panel.style.setProperty("--c", r.c);
+      var shots = r.imgs.map(function (im) {
+        return '<figure class="rd-shot ' + im.k + '"><a href="' + im.u + '" target="_blank" rel="noopener"><img loading="lazy" src="' + im.u + '" alt="' + esc(im.c.en) + '"></a><figcaption>' + esc(im.c[lang]) + "</figcaption></figure>";
+      }).join("");
+      var trailer = r.yt ? '<button type="button" class="trk rd-trailer" data-v="' + r.yt + '" data-t="' + esc(r.n.en + " · Official trailer") + '"><span>▶</span>' + L("Official trailer", "官方预告片") + "</button>" : "";
+      panel.innerHTML =
+        '<figure class="rd-hero"><img src="' + r.hero + '" alt="' + esc(r.n.en) + '"><figcaption>' + L("In-game image · Bungie", "游戏内画面 · Bungie") + '</figcaption><div class="rd-hero-t"><p class="rd-meta">' + r.y + " · " + esc(r.exp[lang]) + '</p><h3>' + esc(r.n[lang]) + '</h3><p class="rd-other">' + esc(other(r.n)) + '</p><p class="rd-q">' + esc(r.q[lang]) + "</p></div></figure>" +
+        '<div class="rd-body"><div class="rd-text"><dl><dt>' + L("Where", "地点") + "</dt><dd>" + esc(r.where[lang]) + "</dd><dt>" + L("Enemy", "敌人") + '</dt><dd><span class="rd-fac" style="--f:' + f.c + '">' + esc(f.n[lang]) + "</span> " + esc(r.foe[lang]) + "</dd></dl>" +
+        '<h4>' + L("The art concept", "美术概念") + "</h4><p>" + esc(r.concept[lang]) + '</p><div class="rd-pal" aria-label="Palette">' + r.pal.map(function (p) { return '<i style="background:' + p + '" title="' + p + '"></i>'; }).join("") + '<span>' + L("Key colours", "主色") + "</span></div>" +
+        '<p class="cz-see"><b>' + L("How to look", "怎么看") + "</b>" + esc(r.look[lang]) + "</p>" + trailer + "</div>" +
+        '<div class="rd-side"><p class="cz-art-lbl">' + L("Bosses and gear · official images", "首领与装备 · 官方图") + '</p><div class="rd-shots">' + shots + "</div>" +
+        (r.art.length ? '<p class="cz-art-lbl rd-gap">' + L("Concept art", "概念原画") + "</p>" + thumbs(r.art, "thumbs rd-thumbs") : "") + "</div></div>" +
+        '<div class="rd-enc"><p class="cz-art-lbl">' + L("Encounters", "遭遇战") + " · " + r.enc.length + '</p><ol class="rd-steps">' +
+        r.enc.map(function (x, i) { return '<li><button type="button" data-enc="' + i + '" aria-pressed="' + (i === enc) + '"><span class="no">' + String(i + 1).padStart(2, "0") + "</span>" + esc(x.n[lang]) + "</button></li>"; }).join("") + "</ol>" +
+        '<div class="rd-card"><div class="rd-card-h"><div><p class="rd-meta">' + L("Encounter", "遭遇战") + " " + (enc + 1) + " / " + r.enc.length + "</p><h4>" + esc(e.n[lang]) + ' <small>' + esc(other(e.n)) + '</small></h4></div><div class="rd-tags">' + chips(e.tags) + "</div></div>" +
+        '<div class="rd-two"><div><b>' + L("What you do", "机制：你要做什么") + "</b><p>" + esc(e.m[lang]) + "</p></div><div><b>" + L("Why it means something", "剧情：为什么这样设计") + "</b><p>" + esc(e.s[lang]) + "</p></div></div>" +
+        '<div class="rd-nav"><button type="button" data-step="-1"' + (enc === 0 ? " disabled" : "") + ">← " + L("Previous", "上一场") + '</button><button type="button" data-step="1"' + (enc === r.enc.length - 1 ? " disabled" : "") + ">" + L("Next", "下一场") + " →</button></div></div></div>";
+    }
+    function draw() {
+      filt.innerHTML = [{ id: "all", n: { en: "All raids", zh: "全部突袭" }, c: "#e8c46a" }].concat(RAID_FACTIONS).map(function (x) {
+        var n = x.id === "all" ? RAIDS.length : RAIDS.filter(function (r) { return r.fac === x.id; }).length;
+        return '<button type="button" data-f="' + x.id + '" aria-pressed="' + (x.id === fac) + '" style="--c:' + x.c + '">' + esc(x.n[lang]) + " <span>" + n + "</span></button>";
+      }).join("");
+      rail.innerHTML = RAIDS.map(function (r) {
+        if (fac !== "all" && r.fac !== fac) return "";
+        return '<button type="button" class="rd-tile" data-id="' + r.id + '" aria-pressed="' + (r.id === cur) + '" style="--c:' + r.c + '"><span class="rd-img"><img loading="lazy" draggable="false" src="' + r.hero + '" alt=""></span><span class="rd-y">' + r.y + " · " + esc(FAC[r.fac].n[lang]) + '</span><span class="rd-n">' + esc(r.n[lang]) + "</span></button>";
+      }).join("");
+      drawPanel(); upd();
+    }
+    function go(id, i) { if (!byId(id)) return; cur = id; enc = i || 0; if (fac !== "all" && byId(id).fac !== fac) fac = "all"; draw(); var t = $('.rd-tile[data-id="' + id + '"]', rail); if (t) rail.scrollTo({ left: t.offsetLeft - 40, behavior: reduce ? "auto" : "smooth" }); }
+    window.__goRaid = go;
+    rail.addEventListener("click", function (ev) { var b = ev.target.closest("[data-id]"); if (b) { cur = b.dataset.id; enc = 0; draw(); } });
+    filt.addEventListener("click", function (ev) { var b = ev.target.closest("[data-f]"); if (b) { fac = b.dataset.f; rail.scrollLeft = 0; draw(); } });
+    panel.addEventListener("click", function (ev) {
+      var b = ev.target.closest("[data-enc]"); if (b) { enc = +b.dataset.enc; drawPanel(); return; }
+      var s = ev.target.closest("[data-step]"); if (s) { enc = Math.max(0, Math.min(byId(cur).enc.length - 1, enc + +s.dataset.step)); drawPanel(); }
+    });
+    wireThumbs(panel);
+    renderers.push(draw);
+  })();
+
+  /* ================= raidcraft: patterns across raids ================= */
+  (function raidcraft() {
+    var tags = $("#rcTags"), list = $("#rcList"), desc = $("#rcDesc"), beats = $("#rcBeats"); if (!tags || !window.RAIDS) return;
+    var t = "read";
+    function hits(id) { var out = []; RAIDS.forEach(function (r) { r.enc.forEach(function (e, i) { if (e.tags.indexOf(id) > -1) out.push([r, e, i]); }); }); return out; }
+    function draw() {
+      tags.innerHTML = RAID_TAGS.map(function (x) { return '<button type="button" role="tab" data-t="' + x.id + '" aria-selected="' + (x.id === t) + '" style="--c:' + x.c + '">' + esc(x.n[lang]) + " <span>" + hits(x.id).length + "</span></button>"; }).join("");
+      var T = RAID_TAGS.filter(function (x) { return x.id === t; })[0];
+      desc.style.setProperty("--c", T.c); desc.textContent = T.d[lang];
+      list.innerHTML = hits(t).map(function (h) {
+        var r = h[0], e = h[1];
+        return '<button type="button" class="rc-card" data-r="' + r.id + '" data-e="' + h[2] + '" style="--c:' + r.c + '"><span class="rc-img"><img loading="lazy" src="' + r.hero + '" alt=""></span><span class="rc-txt"><span class="rc-raid">' + esc(r.n[lang]) + " · " + r.y + "</span><b>" + esc(e.n[lang]) + "</b><span class=\"rc-s\">" + esc(e.s[lang]) + "</span></span></button>";
+      }).join("");
+      beats.innerHTML = RAID_BEATS.map(function (b, i) { return '<div class="rc-beat"><span class="no">' + (i + 1) + "</span><b>" + esc(b.n[lang]) + "</b><p>" + esc(b.d[lang]) + "</p></div>"; }).join("");
+    }
+    tags.addEventListener("click", function (ev) { var b = ev.target.closest("[data-t]"); if (b) { t = b.dataset.t; draw(); } });
+    list.addEventListener("click", function (ev) { var b = ev.target.closest("[data-r]"); if (b && window.__goRaid) { window.__goRaid(b.dataset.r, +b.dataset.e); location.hash = "#raids"; } });
+    renderers.push(draw);
+  })();
+
   /* ================= menu-driven views ================= */
   (function router() {
     var menu = $("#menu"), groupsEl = $("#menuGroups"), hero = $("#top"); if (!menu || !groupsEl) return;
     var GROUPS = [
       { t: { en: "Start here", zh: "从这里开始" }, d: { en: "The question, the universe, and the tools for looking.", zh: "问题、宇宙，以及看画的工具。" }, ids: ["question", "cosmos", "lens"] },
       { t: { en: "The world", zh: "世界" }, d: { en: "Civilisations, characters and the story, told through the art.", zh: "文明、人物与故事，用美术来讲。" }, ids: ["atlas", "factions", "guardians", "cast", "lore"] },
+      { t: { en: "Raids", zh: "突袭" }, d: { en: "All fifteen raids: their art concepts, and how each mechanic tells the story.", zh: "全部十五个突袭：美术概念，以及每个机制如何讲述剧情。" }, ids: ["raids", "raidcraft"] },
       { t: { en: "The art", zh: "美术" }, d: { en: "The concept art itself, and the ideas that run through it.", zh: "概念美术本身，以及贯穿其中的想法。" }, ids: ["gallery", "shape", "context", "labs", "pillars", "elements", "ost"] },
       { t: { en: "Gear & more", zh: "装备与更多" }, d: { en: "Weapons, armour, ships, emblems and icons; then open questions and references.", zh: "武器、装甲、飞船、徽章与图标；以及开放问题与参考资料。" }, ids: ["arsenal", "armour", "rides", "emblems", "talk", "glossary", "sources"] }
     ];
-    var IMG = { question: "TF5", cosmos: "UV8", lens: "TF8", atlas: "UV22", factions: "UV18", guardians: "UV11", cast: "UV26", lore: "TF7", gallery: "TF1", shape: "TF15", context: "BL6", labs: "BL8", pillars: "RW3", elements: "UV15", ost: "LF11", arsenal: "UV29", armour: "https://www.bungie.net/common/destiny2_content/screenshots/458095282.jpg", rides: "https://www.bungie.net/common/destiny2_content/screenshots/806017499.jpg", emblems: "https://www.bungie.net/common/destiny2_content/icons/175d9dca4e2a347c671f83ab5d20e3af.jpg", talk: "TF9", glossary: "UV6", sources: "UV3" };
+    var IMG = { question: "TF5", cosmos: "UV8", lens: "TF8", atlas: "UV22", factions: "UV18", guardians: "UV11", cast: "UV26", lore: "TF7", gallery: "TF1", shape: "TF15", context: "BL6", labs: "BL8", pillars: "RW3", elements: "UV15", ost: "LF11", arsenal: "UV29", raids: "https://www.bungie.net/img/destiny_content/pgcr/raid_beanstalk.jpg", raidcraft: "https://www.bungie.net/img/destiny_content/pgcr/raid_nemesis.jpg", armour: "https://www.bungie.net/common/destiny2_content/screenshots/458095282.jpg", rides: "https://www.bungie.net/common/destiny2_content/screenshots/806017499.jpg", emblems: "https://www.bungie.net/common/destiny2_content/icons/175d9dca4e2a347c671f83ab5d20e3af.jpg", talk: "TF9", glossary: "UV6", sources: "UV3" };
     var order = []; GROUPS.forEach(function (g) { order = order.concat(g.ids); });
     var views = order.map(function (id) { return document.getElementById(id); }).filter(Boolean);
     function title(v) { var h = $("h2", v); return h ? h.innerHTML : esc(v.id); }

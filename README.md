@@ -30,3 +30,11 @@ Destiny and Destiny 2 are trademarks of Bungie, Inc. Artwork © Bungie, Inc. and
   - **Armour**: 24 exotic pieces by class, plus a three-class chest comparison.
   - **Ships & sparrows**: 22 rides grouped as signature ships, culture ships and sparrows.
   - **Emblems & icons**: an emblem lab with nameplate, zone and squint toggles, an emblem wall, and the six element icons with a hide-colour toggle.
+
+
+## v8 — Raids
+
+- New menu group **Raids / 突袭** with two pages.
+- `#raids`: all 15 Destiny 2 raids on a timeline, filterable by enemy. Each raid has an official tagline, art concept, palette, how-to-look note, official trailer, boss and gear images, concept art, and a step-through of every encounter (mechanic + story link).
+- `#raidcraft`: six recurring mechanic patterns (carry, read, split, borrowed power, time, climb & fall) across 67 encounters, plus the five-beat pacing of a raid.
+- Data in `raids.js`; names from the Bungie manifest (en / zh-chs); images hotlinked from bungie.net.
