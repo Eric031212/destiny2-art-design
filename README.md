@@ -24,3 +24,9 @@ Destiny and Destiny 2 are trademarks of Bungie, Inc. Artwork © Bungie, Inc. and
 ## v6
 - The site is menu-driven: the home page is a contents menu, each part opens as its own page (hash routes like `#cosmos`), and every page ends with previous / contents / next links. On narrow screens the nav becomes a ☰ menu.
 - The universe map works like the in-game Director: each destination is a tile with an official in-game image from bungie.net, and each has its official soundtrack (Bungie's YouTube uploads).
+
+## v7
+- `gear.js` adds three sections, all with official images and en/zh names from the Bungie manifest:
+  - **Armour**: 24 exotic pieces by class, plus a three-class chest comparison.
+  - **Ships & sparrows**: 22 rides grouped as signature ships, culture ships and sparrows.
+  - **Emblems & icons**: an emblem lab with nameplate, zone and squint toggles, an emblem wall, and the six element icons with a hide-colour toggle.

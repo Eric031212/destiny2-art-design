@@ -725,6 +725,59 @@
     renderers.push(draw);
   })();
 
+  /* ================= armour ================= */
+  (function armour() {
+    var tabs = $("#armTabs"), grid = $("#armGrid"), intro = $("#armIntro"), trio = $("#armTrio"); if (!tabs || !window.ARMOUR) return;
+    var cls = 0;
+    function card(a) {
+      return '<article class="arm-piece"><div class="arm-pic"><img loading="lazy" src="' + SHOTS + a.s + '" alt="' + esc(a.n) + '"></div><div class="arm-txt"><h4>' + esc(lang === "zh" ? a.zh : a.n) + '</h4><p class="by">' + esc(lang === "zh" ? a.n : a.zh) + '</p><blockquote class="flavor">' + esc(a.f[lang]) + "</blockquote><p>" + esc(a.read[lang]) + "</p></div></article>";
+    }
+    function draw() {
+      tabs.innerHTML = CLASSES.map(function (c) { return '<button type="button" role="tab" data-c="' + c.id + '" aria-selected="' + (c.id === cls) + '" style="--c:' + c.c + '">' + esc(c.n[lang]) + "</button>"; }).join("");
+      var C = CLASSES[cls]; intro.textContent = C.intro[lang]; intro.style.setProperty("--c", C.c);
+      grid.innerHTML = ARMOUR.filter(function (a) { return a.cls === cls; }).map(card).join("");
+      var picks = ["Hallowfire Heart", "Gyrfalcon's Hauberk", "Starfire Protocol"];
+      trio.innerHTML = picks.map(function (n, i) { var a = ARMOUR.filter(function (x) { return x.n === n; })[0]; return '<figure style="--c:' + CLASSES[i].c + '"><img loading="lazy" src="' + SHOTS + a.s + '" alt="' + esc(a.n) + '"><figcaption><b>' + esc(CLASSES[i].n[lang]) + "</b>" + esc(lang === "zh" ? a.zh : a.n) + "</figcaption></figure>"; }).join("");
+    }
+    tabs.addEventListener("click", function (e) { var b = e.target.closest("[data-c]"); if (b) { cls = +b.dataset.c; draw(); } });
+    renderers.push(draw);
+  })();
+
+  /* ================= rides ================= */
+  (function rides() {
+    var tabs = $("#rideTabs"), grid = $("#rideGrid"), intro = $("#rideIntro"); if (!tabs || !window.RIDES) return;
+    var g = "people", upd = scroller($(".ride-scroller"), grid);
+    function draw() {
+      tabs.innerHTML = RIDE_GROUPS.map(function (x) { return '<button type="button" role="tab" data-g="' + x.id + '" aria-selected="' + (x.id === g) + '" style="--c:' + x.c + '">' + esc(x.n[lang]) + "</button>"; }).join("");
+      var G = RIDE_GROUPS.filter(function (x) { return x.id === g; })[0]; intro.textContent = G.intro[lang];
+      grid.innerHTML = RIDES.filter(function (r) { return r.g === g; }).map(function (r) {
+        return '<article class="ride-card" style="--c:' + G.c + '"><div class="ride-pic"><img loading="lazy" draggable="false" src="' + SHOTS + r.s + '" alt="' + esc(r.n) + '"></div><div class="ride-txt"><h4>' + esc(lang === "zh" ? r.zh : r.n) + '</h4><p class="by">' + esc(lang === "zh" ? r.n : r.zh) + '</p><blockquote class="flavor">' + esc(r.f[lang]) + "</blockquote><p>" + esc(r.read[lang]) + "</p></div></article>";
+      }).join("");
+      grid.scrollLeft = 0; upd();
+    }
+    tabs.addEventListener("click", function (e) { var b = e.target.closest("[data-g]"); if (b) { g = b.dataset.g; draw(); } });
+    renderers.push(draw);
+  })();
+
+  /* ================= emblems & element icons ================= */
+  (function emblems() {
+    var wall = $("#embWall"), img = $("#embImg"), stage = $("#embStage"), read = $("#embRead"); if (!wall || !window.EMBLEMS) return;
+    var cur = 0;
+    function draw() {
+      wall.innerHTML = EMBLEMS.map(function (e, i) { return '<button type="button" data-e="' + i + '" aria-pressed="' + (i === cur) + '" aria-label="' + esc(e.n) + '"><img loading="lazy" src="' + BICONS + e.s + '" alt=""></button>'; }).join("");
+      var e = EMBLEMS[cur]; img.src = BICONS + e.s; img.alt = e.n;
+      read.innerHTML = "<b>" + esc(lang === "zh" ? e.zh : e.n) + "</b> · " + esc(lang === "zh" ? e.n : e.zh) + " — " + esc(e.read[lang]);
+      var eg = $("#elemGrid");
+      eg.innerHTML = ELEMS.map(function (x) { return '<figure style="--c:' + x.c + '"><span class="elem-ic" style="-webkit-mask-image:url(https://www.bungie.net/img/destiny_content/damage_types/destiny2/' + x.i + ');mask-image:url(https://www.bungie.net/img/destiny_content/damage_types/destiny2/' + x.i + ')"></span><figcaption><b>' + esc(lang === "zh" ? x.zh : x.n) + "</b>" + esc(x.read[lang]) + "</figcaption></figure>"; }).join("");
+    }
+    function opts() { stage.classList.toggle("plate", $("#embPlate").checked); stage.classList.toggle("zones", $("#embZones").checked); stage.classList.toggle("squint", $("#embSquint").checked); }
+    wall.addEventListener("click", function (ev) { var b = ev.target.closest("[data-e]"); if (b) { cur = +b.dataset.e; draw(); } });
+    ["#embPlate", "#embZones", "#embSquint"].forEach(function (s) { $(s).addEventListener("change", opts); });
+    $("#elemMono").addEventListener("change", function () { $("#elemGrid").classList.toggle("mono", this.checked); });
+    opts();
+    renderers.push(draw);
+  })();
+
   /* ================= menu-driven views ================= */
   (function router() {
     var menu = $("#menu"), groupsEl = $("#menuGroups"), hero = $("#top"); if (!menu || !groupsEl) return;
@@ -732,9 +785,9 @@
       { t: { en: "Start here", zh: "从这里开始" }, d: { en: "The question, the universe, and the tools for looking.", zh: "问题、宇宙，以及看画的工具。" }, ids: ["question", "cosmos", "lens"] },
       { t: { en: "The world", zh: "世界" }, d: { en: "Civilisations, characters and the story, told through the art.", zh: "文明、人物与故事，用美术来讲。" }, ids: ["atlas", "factions", "guardians", "cast", "lore"] },
       { t: { en: "The art", zh: "美术" }, d: { en: "The concept art itself, and the ideas that run through it.", zh: "概念美术本身，以及贯穿其中的想法。" }, ids: ["gallery", "shape", "context", "labs", "pillars", "elements", "ost"] },
-      { t: { en: "Weapons & more", zh: "武器与更多" }, d: { en: "Weapon design, open questions and references.", zh: "武器设计、开放问题与参考资料。" }, ids: ["arsenal", "talk", "glossary", "sources"] }
+      { t: { en: "Gear & more", zh: "装备与更多" }, d: { en: "Weapons, armour, ships, emblems and icons; then open questions and references.", zh: "武器、装甲、飞船、徽章与图标；以及开放问题与参考资料。" }, ids: ["arsenal", "armour", "rides", "emblems", "talk", "glossary", "sources"] }
     ];
-    var IMG = { question: "TF5", cosmos: "UV8", lens: "TF8", atlas: "UV22", factions: "UV18", guardians: "UV11", cast: "UV26", lore: "TF7", gallery: "TF1", shape: "TF15", context: "BL6", labs: "BL8", pillars: "RW3", elements: "UV15", ost: "LF11", arsenal: "UV29", talk: "TF9", glossary: "UV6", sources: "UV3" };
+    var IMG = { question: "TF5", cosmos: "UV8", lens: "TF8", atlas: "UV22", factions: "UV18", guardians: "UV11", cast: "UV26", lore: "TF7", gallery: "TF1", shape: "TF15", context: "BL6", labs: "BL8", pillars: "RW3", elements: "UV15", ost: "LF11", arsenal: "UV29", armour: "https://www.bungie.net/common/destiny2_content/screenshots/458095282.jpg", rides: "https://www.bungie.net/common/destiny2_content/screenshots/806017499.jpg", emblems: "https://www.bungie.net/common/destiny2_content/icons/175d9dca4e2a347c671f83ab5d20e3af.jpg", talk: "TF9", glossary: "UV6", sources: "UV3" };
     var order = []; GROUPS.forEach(function (g) { order = order.concat(g.ids); });
     var views = order.map(function (id) { return document.getElementById(id); }).filter(Boolean);
     function title(v) { var h = $("h2", v); return h ? h.innerHTML : esc(v.id); }
@@ -743,7 +796,7 @@
     function drawMenu() {
       groupsEl.innerHTML = GROUPS.map(function (g) {
         return '<div class="m-group"><div class="m-head"><h3>' + esc(g.t[lang]) + "</h3><p>" + esc(g.d[lang]) + '</p></div><div class="m-cards">' + g.ids.map(function (id) {
-          var v = document.getElementById(id); if (!v) return ""; var a = ART_INDEX[IMG[id]];
+          var v = document.getElementById(id); if (!v) return ""; var a = /^http/.test(IMG[id] || "") ? { img: IMG[id] } : ART_INDEX[IMG[id]];
           return '<a class="m-card" href="#' + id + '"><span class="m-img">' + (a ? '<img loading="lazy" src="' + a.img + '" alt="">' : "") + '</span><span class="m-txt"><span class="m-num">' + num(v) + label(v) + "</span><b>" + title(v) + "</b></span></a>";
         }).join("") + "</div></div>";
       }).join("");

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='11' fill='%23f4efe2'/%3E%3Cpath d='M16 5 L14 16 L18 27' stroke='%2307080c' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
 </head>
 <body>
@@ -524,10 +524,81 @@
 
 <hr class="rule">
 
+<!-- ============ ARMOUR ============ -->
+<section id="armour" data-slide>
+  <div class="wrap reveal">
+    <p class="eyebrow">14 · <span lang="en">Armour design</span><span lang="zh">装甲设计</span></p>
+    <h2><span lang="en">Dressing three kinds of hero</span><span lang="zh">为三种英雄着装</span></h2>
+    <div class="narrow">
+      <p><span lang="en">Bungie shows every exotic armour piece the same way: one piece on a black, star-speckled mannequin. With the rest of the body blacked out, the piece has to carry the whole idea by itself, which makes these images a clean lesson in costume design. Switch class and compare how the same ideas, a plate, a mask, a glow, change with each body.</span><span lang="zh">Bungie 用同一种方式展示每一件异域装甲：一件装备，穿在一个黑色、带星点的人台上。身体的其余部分被涂黑后，这件装备必须独自承担全部想法，这让这些图片成了一堂干净的服装设计课。切换职业，比较同样的想法（一块甲板、一张面具、一道光）在不同身体上如何变化。</span></p>
+    </div>
+    <div class="cls-tabs" id="armTabs" role="tablist" aria-label="Classes"></div>
+    <p class="cls-intro" id="armIntro"></p>
+    <div class="armour-grid" id="armGrid"></div>
+    <h3 class="sub-h"><span lang="en">Same slot, three bodies</span><span lang="zh">同一个部位，三种身体</span></h3>
+    <div class="narrow"><p><span lang="en">Three chest pieces side by side. The Titan's is a hard shield, the Hunter's is a fitted vest, the Warlock's is a robe that falls to the knees. You can tell the class from the chest alone.</span><span lang="zh">三件胸甲并排。泰坦的是一面坚硬的盾，猎人的是一件贴身背心，术士的是一件垂到膝下的长袍。单看胸甲，你就能认出职业。</span></p></div>
+    <div class="arm-trio" id="armTrio"></div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============ RIDES ============ -->
+<section id="rides" data-slide>
+  <div class="wrap reveal">
+    <p class="eyebrow">15 · <span lang="en">Ships and sparrows</span><span lang="zh">飞船与快雀</span></p>
+    <h2><span lang="en">The machines you ride</span><span lang="zh">你驾驶的机器</span></h2>
+    <div class="narrow">
+      <p><span lang="en">Ships appear in every loading screen; sparrows are under you for hours. Both are tiny pieces of world-building: a ship can be a portrait of its owner, or a sample of a culture's material. Pick a group and scroll sideways.</span><span lang="zh">飞船出现在每一个读取画面里；快雀则在你身下陪你几个小时。两者都是小小的世界观构建：一艘飞船可以是主人的肖像，也可以是一个文明的材质样本。选择一组，左右滑动浏览。</span></p>
+    </div>
+    <div class="cls-tabs" id="rideTabs" role="tablist" aria-label="Groups"></div>
+    <p class="cls-intro" id="rideIntro"></p>
+    <div class="gal-scroller ride-scroller">
+      <button type="button" class="gs-btn gs-prev" data-gs="-1" aria-label="Scroll left">←</button>
+      <div class="ride-grid" id="rideGrid" tabindex="0" aria-label="Ships and sparrows"></div>
+      <button type="button" class="gs-btn gs-next" data-gs="1" aria-label="Scroll right">→</button>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============ EMBLEMS ============ -->
+<section id="emblems" data-slide>
+  <div class="wrap reveal">
+    <p class="eyebrow">16 · <span lang="en">Design at small size</span><span lang="zh">方寸之间的设计</span></p>
+    <h2><span lang="en">Emblems and icons</span><span lang="zh">徽章与图标</span></h2>
+    <div class="narrow">
+      <p><span lang="en">An emblem is a 474 × 96 pixel banner that carries your name. It is the smallest canvas in the game, and it has a fixed job: the left square holds an icon, the middle must stay quiet enough for your name, and the right is free for a story. Pick an emblem, then switch on the nameplate to see how the art makes room for it.</span><span lang="zh">徽章是一条 474 × 96 像素、承载你名字的横幅。它是游戏里最小的画布，而且有固定的任务：左边的方块放图标，中间必须足够安静以容纳你的名字，右边则可以自由地讲故事。选择一枚徽章，然后打开名牌，看看美术是如何为它让出位置的。</span></p>
+    </div>
+    <div class="emb-lab">
+      <div class="emb-stage" id="embStage">
+        <img id="embImg" alt="">
+        <div class="emb-zones" aria-hidden="true"><i class="z1"><span lang="en">icon</span><span lang="zh">图标</span></i><i class="z2"><span lang="en">name</span><span lang="zh">名字</span></i><i class="z3"><span lang="en">story</span><span lang="zh">故事</span></i></div>
+        <div class="emb-plate" aria-hidden="true"><b>Guardian</b><span><span lang="en">Lightbearer</span><span lang="zh">持光者</span> · 2010</span></div>
+      </div>
+      <div class="emb-ctl">
+        <label><input type="checkbox" id="embPlate" checked><span><span lang="en">Show the nameplate</span><span lang="zh">显示名牌</span></span></label>
+        <label><input type="checkbox" id="embZones"><span><span lang="en">Show the three zones</span><span lang="zh">显示三个区域</span></span></label>
+        <label><input type="checkbox" id="embSquint"><span><span lang="en">Squint</span><span lang="zh">眯眼看</span></span></label>
+      </div>
+      <p class="emb-read" id="embRead"></p>
+    </div>
+    <div class="emb-wall" id="embWall"></div>
+
+    <h3 class="sub-h"><span lang="en">Six elements, six shapes</span><span lang="zh">六种元素，六种形状</span></h3>
+    <div class="narrow"><p><span lang="en">The element icons sit on every weapon, every shield and every damage number, often only a few pixels tall. Each one has to work in colour and in plain white. Cover the colour and you can still tell them apart by shape alone.</span><span lang="zh">元素图标出现在每一把武器、每一面护盾和每一个伤害数字上，往往只有几个像素高。每一个都必须既能以彩色呈现，也能以纯白呈现。遮住颜色，你仍然能单凭形状把它们区分开。</span></p></div>
+    <label class="elem-toggle"><input type="checkbox" id="elemMono"><span><span lang="en">Hide the colour</span><span lang="zh">隐藏颜色</span></span></label>
+    <div class="elem-grid" id="elemGrid"></div>
+  </div>
+</section>
+
+<hr class="rule">
+
 <!-- ============ CAST ============ -->
 <section id="cast" data-slide>
   <div class="wrap reveal">
-    <p class="eyebrow">14 · <span lang="en">Who is who</span><span lang="zh">人物图鉴</span></p>
+    <p class="eyebrow">17 · <span lang="en">Who is who</span><span lang="zh">人物图鉴</span></p>
     <h2><span lang="en">The cast, read by silhouette</span><span lang="zh">从剪影读人物</span></h2>
     <div class="narrow">
       <p><span lang="en">Destiny's characters are designed to be recognised at a distance and in a split second. Each portrait is an official Bungie image. Pick a side, then flip a card to see how the silhouette tells you who the character is.</span><span lang="zh">《命运》的角色被设计成能在远处、在一瞬间被认出来。每张肖像都是 Bungie 的官方图片。选择一个阵营，然后翻开卡片，看看剪影如何告诉你这个角色是谁。</span></p>
@@ -545,7 +616,7 @@
 
 <section id="lore" data-slide>
   <div class="wrap reveal">
-    <p class="eyebrow">15 · <span lang="en">The saga, told through its art</span><span lang="zh">用美术讲述的传奇</span></p>
+    <p class="eyebrow">18 · <span lang="en">The saga, told through its art</span><span lang="zh">用美术讲述的传奇</span></p>
     <h2><span lang="en">From the Gardener to the Fate Saga</span><span lang="zh">从园丁到命运传奇</span></h2>
     <div class="narrow">
       <p><span lang="en">Destiny's story is long and scattered across lore books, raids and seasons. Here it is in sixteen acts. Each act tells the story, then shows how the art tells the same thing, with the concept art and the weapons that belong to that moment. Click any picture or weapon to look closer.</span><span lang="zh">《命运》的故事很长，散落在传说书、突袭和赛季里。这里把它分成十六幕。每一幕先讲故事，再讲美术如何讲述同一件事，并配上属于那个时刻的概念美术与武器。点击任意图片或武器可以细看。</span></p>
@@ -561,7 +632,7 @@
 <!-- ============ 11 DISCUSS ============ -->
 <section id="talk" data-slide>
   <div class="wrap reveal narrow">
-    <p class="eyebrow">16 · <span lang="en">Open questions</span><span lang="zh">留给观者的问题</span></p>
+    <p class="eyebrow">19 · <span lang="en">Open questions</span><span lang="zh">留给观者的问题</span></p>
     <h2><span lang="en">Questions to keep looking with</span><span lang="zh">带着这些问题继续看</span></h2>
     <div class="questions">
       <div class="q"><p><span lang="en">Rules of composition are usually learned from single pictures. In a game the player moves the frame. Which of her principles survive when the viewer controls the camera, and which break?</span><span lang="zh">构图的规律通常是从单张图画里学来的。而在游戏里，是玩家在移动画框。当观者控制镜头时，哪些原则仍然成立，哪些会失效？</span></p></div>
@@ -628,13 +699,14 @@
   <div class="pl-frame" id="plFrame"></div>
 </div>
 
-<script src="data.js?v=9"></script>
-<script src="art.js?v=9"></script>
-<script src="art2.js?v=9"></script>
-<script src="universe.js?v=9"></script>
-<script src="arms.js?v=9"></script>
-<script src="saga.js?v=9"></script>
-<script src="cosmos.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="data.js?v=10"></script>
+<script src="art.js?v=10"></script>
+<script src="art2.js?v=10"></script>
+<script src="universe.js?v=10"></script>
+<script src="arms.js?v=10"></script>
+<script src="saga.js?v=10"></script>
+<script src="cosmos.js?v=10"></script>
+<script src="gear.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
